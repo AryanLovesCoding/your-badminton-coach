@@ -1,0 +1,30 @@
+# raw / derived third-party data (re-create with `make data`)
+data/raw/
+data/processed/
+# runtime-downloaded vision weights
+weights/
+*.pt
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+env/
+build/
+dist/
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+*.part
+data/real_frames/
+reports/figures/*_real*
+reports/figures/real_overlays/
+!models/shuttle_net.pt
+
+# local archives and test frames (not for the repo)
+*.tar.gz
+*.zip
+real_*.jpg

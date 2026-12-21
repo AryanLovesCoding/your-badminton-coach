@@ -1,0 +1,17 @@
+{
+  "net": {
+    "frames": 600,
+    "visible_frames": 539,
+    "recall_within_10px": 0.6586270871985158,
+    "precision": 0.6920077972709552,
+    "false_positive_rate_no_shuttle": 0.6065573770491803
+  },
+  "classical": {
+    "frames": 600,
+    "visible_frames": 539,
+    "recall_within_10px": 0.1261595547309833,
+    "precision": 0.11333333333333333,
+    "false_positive_rate_no_shuttle": 1.0
+  },
+  "seconds_per_frame_net": 0.542355371316274
+}

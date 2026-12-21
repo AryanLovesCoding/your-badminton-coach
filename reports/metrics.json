@@ -1,0 +1,221 @@
+{
+  "data": {
+    "source": "ShuttleSet (KDD'23) + ShuttleSet22 (IJCAI'23 CoachAI challenge), deduplicated",
+    "matches": 94,
+    "rallies": 7594,
+    "strokes": 79410,
+    "action_rows": 73089,
+    "test_matches": 19,
+    "pro_skeleton_frames": {
+      "18ENG_top": 14166,
+      "18ENG_bottom": 14264
+    },
+    "opp_base_m": [
+      3.05,
+      2.9179561423116827
+    ]
+  },
+  "win_model": {
+    "n_train": 47268,
+    "n_valid": 9287,
+    "n_test": 16534,
+    "lightgbm_calibrated": {
+      "auc": 0.6036733622652085,
+      "brier": 0.23022473829651163,
+      "log_loss": 0.6429883012061606,
+      "ece": 0.0038702753995783217
+    },
+    "lightgbm_uncalibrated": {
+      "auc": 0.6057758913520407,
+      "brier": 0.23036623174315432,
+      "log_loss": 0.6434455289799944,
+      "ece": 0.010008901278225787
+    },
+    "baseline_base_rate": {
+      "auc": 0.5,
+      "brier": 0.24993462140691128,
+      "log_loss": 0.693016417766695,
+      "ece": 0.0005518335700844812
+    },
+    "baseline_logreg_state_shot_type": {
+      "auc": 0.5355517842847543,
+      "brier": 0.24843005549384914,
+      "log_loss": 0.6899764088554697,
+      "ece": 0.005702959496728748
+    },
+    "baseline_lightgbm_state_only": {
+      "auc": 0.514976363159474,
+      "brier": 0.24968949775222807,
+      "log_loss": 0.692525395447945,
+      "ece": 0.0005796690274891588
+    },
+    "lightgbm_calibrated_non_terminal_strokes": {
+      "auc": 0.5217302713001746,
+      "brier": 0.25086180626141735,
+      "log_loss": 0.696468459824516,
+      "ece": 0.010656057420526223
+    },
+    "best_iteration": 84,
+    "feature_importance_gain": {
+      "hit_x": 1042.3,
+      "hit_y": 1726.4,
+      "opp_x": 533.4,
+      "opp_y": 600.3,
+      "hit_dist_net": 581.4,
+      "opp_dist_net": 443.6,
+      "opp_dx_base": 452.4,
+      "opp_dy_base": 402.0,
+      "opp_d_base": 1125.9,
+      "opp_left_gap": 202.7,
+      "opp_right_gap": 250.0,
+      "players_dx": 1120.0,
+      "ball_round": 646.0,
+      "prev_shot": 496.7,
+      "shot": 2100.6,
+      "land_x": 2402.8,
+      "land_y": 6118.6,
+      "land_dx_opp": 1457.2,
+      "land_dy_opp": 1339.2,
+      "land_d_opp": 1474.5,
+      "land_line_margin": 25187.9
+    }
+  },
+  "exchange_outcome_model": {
+    "class_rates_test": {
+      "win": 0.09477440425789282,
+      "lose": 0.09737510584250635,
+      "continue": 0.8078504898996008
+    },
+    "lightgbm": {
+      "log_loss": 0.39659050695403025,
+      "top1_acc": 0.8827869843957905,
+      "top3_acc": 1.0
+    },
+    "baseline_marginal": {
+      "log_loss": 0.6229483531038681,
+      "top1_acc": 0.8078504898996008,
+      "top3_acc": 1.0
+    },
+    "baseline_given_A_shot_type": {
+      "log_loss": 0.602979505388636,
+      "top1_acc": 0.8108745615096166,
+      "top3_acc": 1.0
+    },
+    "win_outright_auc": 0.7278481495708342,
+    "lose_exchange_auc": 0.9014694743220724
+  },
+  "policy_model": {
+    "lightgbm": {
+      "log_loss": 1.0819651018426542,
+      "top1_acc": 0.5244949800411274,
+      "top3_acc": 0.9533083343413572
+    },
+    "baseline_marginal": {
+      "log_loss": 1.8155273784240877,
+      "top1_acc": 0.3397242046691666,
+      "top3_acc": 0.6508406919075844
+    },
+    "baseline_given_prev_shot": {
+      "log_loss": 1.201419315610389,
+      "top1_acc": 0.4612918833917987,
+      "top3_acc": 0.9205273980887867
+    }
+  },
+  "return_models": {
+    "return_type": {
+      "lightgbm": {
+        "log_loss": 1.0449871778011064,
+        "top1_acc": 0.5582436192089029,
+        "top3_acc": 0.9458086367485182
+      },
+      "baseline_marginal": {
+        "log_loss": 1.96104548154396,
+        "top1_acc": 0.3027700495947744,
+        "top3_acc": 0.584250635055038
+      },
+      "baseline_given_A_shot_type": {
+        "log_loss": 1.3401883391321339,
+        "top1_acc": 0.4290552800290311,
+        "top3_acc": 0.8751058425063506
+      }
+    },
+    "return_zone": {
+      "lightgbm": {
+        "log_loss": 1.2416912804973095,
+        "top1_acc": 0.5041621911922664,
+        "top3_acc": 0.8809747583243824
+      },
+      "baseline_marginal": {
+        "log_loss": 2.0850068366131467,
+        "top1_acc": 0.16924006444683137,
+        "top3_acc": 0.4808002148227712
+      },
+      "baseline_given_return_type": {
+        "log_loss": 1.412081727974009,
+        "top1_acc": 0.3765440386680988,
+        "top3_acc": 0.8490870032223415
+      }
+    }
+  },
+  "opp_position_model": {
+    "median_abs_error_m": 0.5209403654731968,
+    "baseline_mean_position_median_error_m": 0.8860766877859378,
+    "residual_quantiles_m": {
+      "0.5": 0.5209403654731968,
+      "0.75": 0.817070484893308,
+      "0.9": 1.205218710673878,
+      "0.95": 1.5127154831250937
+    }
+  },
+  "recovery_model": {
+    "n_train": 50659,
+    "n_test": 14896,
+    "median_error_m": 0.37612935199270264,
+    "baseline_median_position_error_m": 0.944534562894777,
+    "median_recovery_position": [
+      3.2020208694885515,
+      10.502471703712544
+    ]
+  },
+  "skill_model": {
+    "note": "Held-out set is SYNTHETIC (degraded pro data from a different player and different matches). Accuracy measures consistency with the degradation model, not accuracy on real amateurs.",
+    "synthetic_test_accuracy_full": 0.53825,
+    "synthetic_test_accuracy_position_only": 0.435875,
+    "synthetic_test_accuracy_stance_only": 0.47875,
+    "synthetic_test_within_one_level": 0.924,
+    "confusion_matrix": [
+      [
+        1393,
+        475,
+        120,
+        12
+      ],
+      [
+        654,
+        764,
+        442,
+        140
+      ],
+      [
+        170,
+        405,
+        817,
+        608
+      ],
+      [
+        32,
+        134,
+        502,
+        1332
+      ]
+    ],
+    "real_heldout_pro_frames_rated": {
+      "beginner": 0.016447832839192433,
+      "intermediate": 0.05089651277707186,
+      "advanced": 0.2024565861922914,
+      "professional": 0.7301990681914443
+    },
+    "n_real_heldout_pro_frames": 14166
+  },
+  "train_seconds": 1110.0
+}

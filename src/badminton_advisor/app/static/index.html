@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#1d6a4c" />
+  <title>Rally Read: call the shot from one frame</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22%3E%3Crect width=%2248%22 height=%2248%22 rx=%2210%22 fill=%22%231d6a4c%22/%3E%3Cg transform=%22rotate(-140 24 24) translate(0 2)%22 stroke=%22%231b201d%22 stroke-width=%222.2%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M17 31 L9 8 Q12.75 3 16.5 6.5 Q20.25 2.5 24 6 Q27.75 2.5 31.5 6.5 Q35.25 3 39 8 L31 31 Z%22 fill=%22%23fbf8f0%22/%3E%3Cpath d=%22M16.5 31 h15 v3 h-15 Z%22 fill=%22%23d3313a%22/%3E%3Cpath d=%22M16.5 34 a7.5 7.5 0 0 0 15 0 Z%22 fill=%22%23dba45e%22/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/static/style.css?v=2.2" />
+  <script type="importmap">
+    { "imports": { "three": "/static/vendor/three.module.min.js", "three/addons/": "/static/vendor/" } }
+  </script>
+</head>
+<body>
+  <!-- shared glyphs -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-shuttle" viewBox="0 0 48 48">
+      <g stroke="currentColor" stroke-width="2.4" stroke-linejoin="round">
+        <path d="M17 31 L9 8 Q12.75 3 16.5 6.5 Q20.25 2.5 24 6 Q27.75 2.5 31.5 6.5 Q35.25 3 39 8 L31 31 Z" fill="#fbf8f0"/>
+        <path d="M19.5 31 L14.5 6.6 M24 31 V6 M28.5 31 L33.5 6.6" fill="none" stroke-width="1.4"/>
+        <path d="M12.4 18.5 Q24 21 35.6 18.5" fill="none" stroke-width="1.4"/>
+        <path d="M16.5 31 h15 v3 h-15 Z" fill="#d3313a"/>
+        <path d="M16.5 34 a7.5 7.5 0 0 0 15 0 Z" fill="#dba45e"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <header class="bar">
+    <a class="mark" href="/" aria-label="Rally Read home">
+      <svg class="logo" viewBox="0 0 64 48" aria-hidden="true">
+        <g class="logo-speed" stroke="#d3313a" stroke-width="3" stroke-linecap="round"><path d="M3 40 L13 34"/><path d="M8 46 L16 41"/></g>
+        <g class="logo-shuttle" transform="translate(12 0) rotate(-140 24 24) translate(0 2)">
+          <g stroke="#1b201d" stroke-width="2.4" stroke-linejoin="round">
+            <path d="M17 31 L9 8 Q12.75 3 16.5 6.5 Q20.25 2.5 24 6 Q27.75 2.5 31.5 6.5 Q35.25 3 39 8 L31 31 Z" fill="#fbf8f0"/>
+            <path d="M19.5 31 L14.5 6.6 M24 31 V6 M28.5 31 L33.5 6.6" fill="none" stroke-width="1.4"/>
+            <path d="M12.4 18.5 Q24 21 35.6 18.5" fill="none" stroke-width="1.4"/>
+            <path d="M16.5 31 h15 v3 h-15 Z" fill="#d3313a"/>
+            <path d="M16.5 34 a7.5 7.5 0 0 0 15 0 Z" fill="#dba45e"/>
+          </g>
+        </g>
+      </svg>
+      <span class="word">Rally Read</span>
+    </a>
+    <nav class="modes" role="tablist" aria-label="Mode">
+      <button role="tab" id="tab-photo" aria-selected="true" class="on">From a photo</button>
+      <button role="tab" id="tab-play" aria-selected="false">Playground</button>
+      <span class="slider" aria-hidden="true"></span>
+    </nav>
+    <button class="sound" id="sound" type="button" aria-pressed="false" title="Sound effects (off)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9h4l5-4v14l-5-4H4z"/><path class="on-w" d="M16 9.5a3.5 3.5 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/><path class="off-x" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>
+      <span class="sr">Sound effects</span>
+    </button>
+    <label class="upload" for="file">Upload a frame</label>
+    <input id="file" type="file" accept="image/*" hidden />
+  </header>
+
+  <main class="grid">
+    <section class="stage-col">
+      <!-- photo stage: a court mat with a white boundary line around the frame -->
+      <div class="stage" id="photo-stage">
+        <div class="drop" id="drop">
+          <div class="drop-court" aria-hidden="true"></div>
+          <div class="drop-inner">
+            <svg class="drop-shuttle" aria-hidden="true"><use href="#i-shuttle"/></svg>
+            <h2>Drop a rally frame. We'll call the shot.</h2>
+            <p>Any broadcast-style photo works: the whole court, both players, and the shuttle in the air.</p>
+            <label class="btn" for="file">Choose an image</label>
+          </div>
+        </div>
+        <div class="photo hidden" id="photo">
+          <canvas id="photo-canvas"></canvas>
+          <div class="scan hidden" id="scan"><i></i><div class="scan-call"><svg aria-hidden="true"><use href="#i-shuttle"/></svg><span id="scan-text">Reading the court…</span></div></div>
+          <div class="reject hidden" id="reject"></div>
+          <div class="drop-veil" aria-hidden="true"><span>Let go to call it</span></div>
+        </div>
+      </div>
+
+      <!-- 3-D court in the hall -->
+      <div class="court-wrap" id="court-wrap">
+        <div class="court-tools">
+          <span class="tools-label">Aim with</span>
+          <div class="shot-pick" id="shot-pick" role="group" aria-label="Shot type for the dragged target"></div>
+        </div>
+        <div class="court-box">
+          <div id="three" class="three"></div>
+          <p class="court-empty">An empty court. Upload a frame, or open the <b>Playground</b> to put two players on it.</p>
+          <div class="hud">
+            <div class="seg" role="group" aria-label="View">
+              <button id="v-3d" class="on">3D</button><button id="v-top">Top-down</button>
+            </div>
+            <button class="ghost" id="replay" title="Replay the rally">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg>Replay
+            </button>
+          </div>
+        </div>
+        <div class="tip hidden" id="tip"></div>
+        <ol class="story" id="story" aria-label="The rally, step by step">
+          <li data-k="0"><svg class="ico ico-in" aria-hidden="true"><use href="#i-shuttle"/></svg><span>Incoming</span><p>-</p></li>
+          <li data-k="1"><svg class="ico ico-shot" aria-hidden="true"><use href="#i-shuttle"/></svg><span>Your shot</span><p>-</p></li>
+          <li data-k="2"><svg class="ico ico-rep" aria-hidden="true"><use href="#i-shuttle"/></svg><span>Their reply</span><p>-</p></li>
+          <li data-k="3"><svg class="ico ico-rec" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v4M12 16.5v4M3.5 12h4M16.5 12h4"/><circle cx="12" cy="12" r="2.2" class="dot"/></svg><span>Recover</span><p>-</p></li>
+        </ol>
+        <p class="hint" id="drag-hint">Drag the yellow target to try any landing spot. Drag a player or the red landing mark to change the rally.</p>
+      </div>
+    </section>
+
+    <aside class="side">
+      <!-- umpire's scoreboard -->
+      <article class="verdict board" id="verdict">
+        <i class="bolt" aria-hidden="true"></i><i class="bolt" aria-hidden="true"></i>
+        <div class="sb-label"><span>WIN CHANCE</span><span class="sb-flag" aria-hidden="true"><svg viewBox="0 0 20 24"><path d="M3 23V2"/><path class="fl" d="M4 3h13l-3 4.5 3 4.5H4z"/></svg></span></div>
+        <div class="sb-main">
+          <div class="gauge">
+            <div class="flip" id="flip" aria-hidden="true"></div>
+            <span class="pc" aria-hidden="true">%</span>
+            <b id="g-val" class="sr">--</b>
+          </div>
+          <div class="v-text">
+            <h1 id="v-head">Waiting for serve</h1>
+            <p id="v-sub">Upload a frame or open the playground. We'll read the incoming shuttle, check you can reach it and call the shot most likely to win the rally.</p>
+          </div>
+        </div>
+        <svg class="sb-bar" viewBox="0 0 314.16 8" preserveAspectRatio="none" aria-hidden="true">
+          <line class="g-bg" x1="0" y1="4" x2="314.16" y2="4"/>
+          <line class="g-fg" id="g-fg" x1="0" y1="4" x2="314.16" y2="4"/>
+        </svg>
+      </article>
+
+      <!-- coach's tactics board -->
+      <section class="tactics">
+        <header><h2>Your options</h2><span class="muted" id="opt-note"></span></header>
+        <div id="options" class="options"></div>
+      </section>
+
+      <!-- umpire's score sheet -->
+      <section class="sheet two">
+        <div>
+          <header><h2>Reach</h2></header>
+          <dl class="kv" id="reach"></dl>
+        </div>
+        <div>
+          <header><h2>Opponent</h2><span class="pill" id="lvl">-</span></header>
+          <div class="levels" id="levels"></div>
+        </div>
+      </section>
+
+      <section class="sheet settings">
+        <header><h2>Match settings</h2></header>
+        <div class="form">
+          <label>Your level<select id="in-acc"></select></label>
+          <label>Opponent level<select id="in-level"><option value="">Detect</option></select></label>
+          <label class="play-only">Incoming shot<select id="in-type"></select></label>
+          <label class="photo-only">Advise the<select id="in-side"><option value="near">near-side player</option><option value="far">far-side player</option></select></label>
+        </div>
+      </section>
+
+      <details class="how">
+        <summary>How it works</summary>
+        <div class="fine">
+          <p>Win chances come from models trained on 79k strokes of pro singles (ShuttleSet). Your level sets how fast you move and how accurately you hit.</p>
+          <p>From one frame we fit the court lines, find both players and the shuttle, then fit a drag-based flight model to estimate where the shuttle lands. One frame leaves real uncertainty, shown as the red cloud and ellipse on the court.</p>
+          <p>The heat on the far half is your win chance for each landing spot. The red glow on your half is where their reply is likely to go.</p>
+        </div>
+      </details>
+    </aside>
+  </main>
+  <script type="module" src="/static/app.js?v=2.2"></script>
+</body>
+</html>
