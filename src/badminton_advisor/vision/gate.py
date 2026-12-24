@@ -4,7 +4,8 @@ Signals (each reported back to the user):
 * court_fit   - fraction of the 12 projected court-model lines that land on white line pixels
                 after automatic calibration (court_detect). Real broadcast frames score >0.75;
                 random photos almost never produce a plausible fit at all.
-* mat         - share of the image covered by a court-coloured (green/teal) playing mat.
+* mat         - share of the image covered by a uniformly coloured playing mat (any colour: the mat
+                colour is estimated from the image).
 * players     - people (YOLO) whose feet stand inside / just around the fitted court polygon,
                 at least one on each side of the net.
 (A zero-shot CLIP check was planned but HuggingFace weights are not reachable from the build

@@ -8,6 +8,7 @@ opencv-python-headless>=4.9
 fastapi>=0.110
 uvicorn[standard]>=0.29
 python-multipart>=0.0.9
+imageio-ffmpeg>=0.5   # bundles an ffmpeg binary (macOS arm64 wheel): fast video scanning, HEVC fallback, clip download
 matplotlib>=3.8
 # vision: YOLO11 pose (pulls in torch; for a smaller CPU-only install run first:
 #   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu)

@@ -46,6 +46,22 @@ def negatives(extra: Path | None) -> list[tuple[str, np.ndarray]]:
     g = np.zeros((720, 1280, 3), np.uint8)
     g[:] = (40, 150, 60)
     out.append(("generated:plain_green", g))
+    # the mat colour is estimated from the image now, so also try other plain colours and an empty court
+    for name, bgr in (("plain_red", (40, 40, 200)), ("plain_blue", (190, 90, 30))):
+        g = np.zeros((720, 1280, 3), np.uint8)
+        g[:] = bgr
+        out.append((f"generated:{name}", g))
+    try:
+        from badminton_advisor.vision.synthetic import PlayerSpec, render_frame
+
+        off = PlayerSpec(x=3.0, y=-40.0)
+        empty, _ = render_frame(off, PlayerSpec(x=4.0, y=-45.0), seed=3)
+        out.append(("generated:empty_court", empty))
+        hsv = cv2.cvtColor(empty, cv2.COLOR_BGR2HSV)
+        hsv[..., 0] = (hsv[..., 0].astype(int) + 120) % 180
+        out.append(("generated:empty_court_orange", cv2.cvtColor(hsv, cv2.COLOR_HSV2BGR)))
+    except Exception as e:  # noqa: BLE001
+        print("empty court render failed:", e)
     if extra and extra.exists():
         out += [(f"file:{p.name}", cv2.imread(str(p))) for p in sorted(extra.glob("*.jpg"))]
     return out

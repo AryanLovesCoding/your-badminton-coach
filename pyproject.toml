@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "badminton-shot-advisor"
-version = "1.0.0"
-description = "Single-frame badminton tactics: detect the opponent, read their stance and recommend the shot with the best win probability (trained on ShuttleSet pro matches)."
+version = "6.0.0"
+description = "Your Badminton Coach: shot advice from a photo and coaching from a whole match video (rallies, strokes, recovery, match reports), trained on ShuttleSet pro matches."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
@@ -21,6 +21,7 @@ dependencies = [
   "fastapi>=0.110",
   "uvicorn>=0.27",
   "python-multipart>=0.0.9",
+  "imageio-ffmpeg>=0.5",
   "matplotlib>=3.7",
 ]
 

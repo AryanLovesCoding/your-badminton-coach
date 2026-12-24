@@ -34,6 +34,12 @@ def use_subprocess() -> bool:
 
 def _worker_init() -> None:
     os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
+    try:  # exit if the API server dies (no orphaned worker after a crash or a kill)
+        from .video_worker import _watch_parent
+
+        _watch_parent(os.getppid())
+    except Exception:  # noqa: BLE001
+        pass
 
 
 def _warm() -> bool:

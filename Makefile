@@ -1,6 +1,6 @@
 PY ?= python
 
-.PHONY: install data real-frames train train-shuttle evaluate eval-real test sample serve screenshot all clean
+.PHONY: install data real-frames train train-shuttle evaluate eval-real test sample serve screenshot test-videos eval-video all clean
 
 install:            ## install the package + dependencies (editable)
 	$(PY) -m pip install -r requirements.txt && $(PY) -m pip install -e . --no-deps
@@ -22,6 +22,12 @@ train: data         ## train all models -> models/advisor_bundle.joblib, reports
 
 evaluate:           ## held-out metrics table, figures, scenario checks -> reports/
 	$(PY) scripts/evaluate.py
+
+test-videos:        ## build the video test footage in test_videos/ (the broadcast match needs `make real-frames`)
+	$(PY) scripts/make_test_videos.py all
+
+eval-video:         ## evaluate the video pipeline -> reports/video_eval.json (needs `make test-videos`)
+	$(PY) scripts/eval_video.py all
 
 sample:             ## re-render the synthetic demo frames in assets/
 	$(PY) scripts/make_sample_image.py

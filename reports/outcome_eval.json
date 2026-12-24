@@ -1,0 +1,1716 @@
+{
+ "ground_truth": {
+  "rallies": 36,
+  "known": 23,
+  "painted_scoreboard_agrees_with_truth": 11
+ },
+ "configs": {
+  "before_with_scoreboard": {
+   "rallies_detected": 36,
+   "matched_to_real_rallies": 36,
+   "with_known_truth": 25,
+   "decided": 36,
+   "coverage": 1.0,
+   "decided_with_known_truth": 25,
+   "correct": 12,
+   "precision": 0.48,
+   "accuracy_over_known": 0.48,
+   "agrees_with_painted_scoreboard": 0.556,
+   "rows": [
+    {
+     "rally": 0,
+     "gt_index": 1,
+     "pred": "near",
+     "truth": null,
+     "painted": "near",
+     "source": "scoreboard",
+     "call": "IN"
+    },
+    {
+     "rally": 1,
+     "gt_index": 2,
+     "pred": "far",
+     "truth": null,
+     "painted": "far",
+     "source": "scoreboard",
+     "call": "IN"
+    },
+    {
+     "rally": 2,
+     "gt_index": 3,
+     "pred": "far",
+     "truth": null,
+     "painted": "far",
+     "source": "scoreboard",
+     "call": "OUT"
+    },
+    {
+     "rally": 3,
+     "gt_index": 4,
+     "pred": "far",
+     "truth": "far",
+     "painted": "far",
+     "source": "physics",
+     "call": "IN"
+    },
+    {
+     "rally": 4,
+     "gt_index": 4,
+     "pred": "near",
+     "truth": "far",
+     "painted": "far",
+     "source": "physics",
+     "call": "OUT"
+    },
+    {
+     "rally": 5,
+     "gt_index": 4,
+     "pred": "far",
+     "truth": "far",
+     "painted": "far",
+     "source": "scoreboard",
+     "call": "OUT"
+    },
+    {
+     "rally": 6,
+     "gt_index": 5,
+     "pred": "near",
+     "truth": "far",
+     "painted": "near",
+     "source": "scoreboard",
+     "call": "IN"
+    },
+    {
+     "rally": 7,
+     "gt_index": 6,
+     "pred": "near",
+     "truth": "near",
+     "painted": "far",
+     "source": "physics",
+     "call": "IN"
+    },
+    {
+     "rally": 8,
+     "gt_index": 6,
+     "pred": "far",
+     "truth": "near",
+     "painted": "far",
+     "source": "scoreboard",
+     "call": "IN"
+    },
+    {
+     "rally": 9,
+     "gt_index": 7,
+     "pred": "far",
+     "truth": null,
+     "painted": "far",
+     "source": "scoreboard",
+     "call": "IN"
+    },
+    {
+     "rally": 10,
+     "gt_index": 8,
+     "pred": "far",
+     "truth": "far",
+     "painted": "far",
+     "source": "scoreboard",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 11,
+     "gt_index": 9,
+     "pred": "far",
+     "truth": "far",
+     "painted": "far",
+     "source": "scoreboard",
+     "call": "IN"
+    },
+    {
+     "rally": 12,
+     "gt_index": 10,
+     "pred": "far",
+     "truth": "near",
+     "painted": "far",
+     "source": "scoreboard",
+     "call": "OUT"
+    },
+    {
+     "rally": 13,
+     "gt_index": 11,
+     "pred": "far",
+     "truth": "near",
+     "painted": "far",
+     "source": "scoreboard",
+     "call": "IN"
+    },
+    {
+     "rally": 14,
+     "gt_index": 12,
+     "pred": "near",
+     "truth": "near",
+     "painted": "near",
+     "source": "scoreboard",
+     "call": "IN"
+    },
+    {
+     "rally": 15,
+     "gt_index": 13,
+     "pred": "far",
+     "truth": "far",
+     "painted": "far",
+     "source": "scoreboard",
+     "call": "OUT"
+    },
+    {
+     "rally": 16,
+     "gt_index": 14,
+     "pred": "near",
+     "truth": "far",
+     "painted": "near",
+     "source": "scoreboard",
+     "call": "IN"
+    },
+    {
+     "rally": 17,
+     "gt_index": 15,
+     "pred": "far",
+     "truth": "near",
+     "painted": "far",
+     "source": "scoreboard",
+     "call": "OUT"
+    },
+    {
+     "rally": 18,
+     "gt_index": 16,
+     "pred": "far",
+     "truth": null,
+     "painted": "far",
+     "source": "scoreboard",
+     "call": null
+    },
+    {
+     "rally": 19,
+     "gt_index": 17,
+     "pred": "far",
+     "truth": "near",
+     "painted": "far",
+     "source": "physics",
+     "call": "IN"
+    },
+    {
+     "rally": 20,
+     "gt_index": 18,
+     "pred": "near",
+     "truth": null,
+     "painted": "far",
+     "source": "scoreboard",
+     "call": "IN"
+    },
+    {
+     "rally": 21,
+     "gt_index": 19,
+     "pred": "far",
+     "truth": "near",
+     "painted": "near",
+     "source": "scoreboard",
+     "call": "IN"
+    },
+    {
+     "rally": 22,
+     "gt_index": 20,
+     "pred": "near",
+     "truth": "far",
+     "painted": "near",
+     "source": "physics",
+     "call": "IN"
+    },
+    {
+     "rally": 23,
+     "gt_index": 22,
+     "pred": "far",
+     "truth": null,
+     "painted": "near",
+     "source": "scoreboard",
+     "call": "IN"
+    },
+    {
+     "rally": 24,
+     "gt_index": 23,
+     "pred": "near",
+     "truth": "near",
+     "painted": "far",
+     "source": "physics",
+     "call": "IN"
+    },
+    {
+     "rally": 25,
+     "gt_index": 25,
+     "pred": "far",
+     "truth": "far",
+     "painted": "near",
+     "source": "physics",
+     "call": "OUT"
+    },
+    {
+     "rally": 26,
+     "gt_index": 25,
+     "pred": "far",
+     "truth": "far",
+     "painted": "near",
+     "source": "scoreboard",
+     "call": "OUT"
+    },
+    {
+     "rally": 27,
+     "gt_index": 26,
+     "pred": "near",
+     "truth": null,
+     "painted": "far",
+     "source": "scoreboard",
+     "call": "IN"
+    },
+    {
+     "rally": 28,
+     "gt_index": 27,
+     "pred": "near",
+     "truth": "near",
+     "painted": "far",
+     "source": "scoreboard",
+     "call": "IN"
+    },
+    {
+     "rally": 29,
+     "gt_index": 28,
+     "pred": "far",
+     "truth": "near",
+     "painted": "near",
+     "source": "scoreboard",
+     "call": "IN"
+    },
+    {
+     "rally": 30,
+     "gt_index": 29,
+     "pred": "near",
+     "truth": "far",
+     "painted": "far",
+     "source": "scoreboard",
+     "call": "OUT"
+    },
+    {
+     "rally": 31,
+     "gt_index": 30,
+     "pred": "far",
+     "truth": "far",
+     "painted": "far",
+     "source": "physics",
+     "call": "OUT"
+    },
+    {
+     "rally": 32,
+     "gt_index": 30,
+     "pred": "near",
+     "truth": "far",
+     "painted": "far",
+     "source": "physics",
+     "call": "OUT"
+    },
+    {
+     "rally": 33,
+     "gt_index": 32,
+     "pred": "far",
+     "truth": null,
+     "painted": "near",
+     "source": "scoreboard",
+     "call": "IN"
+    },
+    {
+     "rally": 34,
+     "gt_index": 33,
+     "pred": "near",
+     "truth": null,
+     "painted": "far",
+     "source": "physics",
+     "call": "IN"
+    },
+    {
+     "rally": 35,
+     "gt_index": 35,
+     "pred": "near",
+     "truth": null,
+     "painted": "far",
+     "source": "scoreboard",
+     "call": "IN"
+    }
+   ]
+  },
+  "before_without_scoreboard": {
+   "rallies_detected": 36,
+   "matched_to_real_rallies": 36,
+   "with_known_truth": 25,
+   "decided": 35,
+   "coverage": 0.972,
+   "decided_with_known_truth": 25,
+   "correct": 11,
+   "precision": 0.44,
+   "accuracy_over_known": 0.44,
+   "agrees_with_painted_scoreboard": 0.543,
+   "rows": [
+    {
+     "rally": 0,
+     "gt_index": 1,
+     "pred": "far",
+     "truth": null,
+     "painted": "near",
+     "source": "scoreboard",
+     "call": "IN"
+    },
+    {
+     "rally": 1,
+     "gt_index": 2,
+     "pred": "far",
+     "truth": null,
+     "painted": "far",
+     "source": "scoreboard",
+     "call": "IN"
+    },
+    {
+     "rally": 2,
+     "gt_index": 3,
+     "pred": "far",
+     "truth": null,
+     "painted": "far",
+     "source": "scoreboard",
+     "call": "OUT"
+    },
+    {
+     "rally": 3,
+     "gt_index": 4,
+     "pred": "far",
+     "truth": "far",
+     "painted": "far",
+     "source": "physics",
+     "call": "IN"
+    },
+    {
+     "rally": 4,
+     "gt_index": 4,
+     "pred": "near",
+     "truth": "far",
+     "painted": "far",
+     "source": "physics",
+     "call": "OUT"
+    },
+    {
+     "rally": 5,
+     "gt_index": 4,
+     "pred": "near",
+     "truth": "far",
+     "painted": "far",
+     "source": "scoreboard",
+     "call": "OUT"
+    },
+    {
+     "rally": 6,
+     "gt_index": 5,
+     "pred": "far",
+     "truth": "far",
+     "painted": "near",
+     "source": "scoreboard",
+     "call": "IN"
+    },
+    {
+     "rally": 7,
+     "gt_index": 6,
+     "pred": "near",
+     "truth": "near",
+     "painted": "far",
+     "source": "physics",
+     "call": "IN"
+    },
+    {
+     "rally": 8,
+     "gt_index": 6,
+     "pred": "far",
+     "truth": "near",
+     "painted": "far",
+     "source": "scoreboard",
+     "call": "IN"
+    },
+    {
+     "rally": 9,
+     "gt_index": 7,
+     "pred": "near",
+     "truth": null,
+     "painted": "far",
+     "source": "scoreboard",
+     "call": "IN"
+    },
+    {
+     "rally": 10,
+     "gt_index": 8,
+     "pred": "far",
+     "truth": "far",
+     "painted": "far",
+     "source": "scoreboard",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 11,
+     "gt_index": 9,
+     "pred": "near",
+     "truth": "far",
+     "painted": "far",
+     "source": "scoreboard",
+     "call": "IN"
+    },
+    {
+     "rally": 12,
+     "gt_index": 10,
+     "pred": "far",
+     "truth": "near",
+     "painted": "far",
+     "source": "scoreboard",
+     "call": "OUT"
+    },
+    {
+     "rally": 13,
+     "gt_index": 11,
+     "pred": "far",
+     "truth": "near",
+     "painted": "far",
+     "source": "scoreboard",
+     "call": "IN"
+    },
+    {
+     "rally": 14,
+     "gt_index": 12,
+     "pred": "near",
+     "truth": "near",
+     "painted": "near",
+     "source": "scoreboard",
+     "call": "IN"
+    },
+    {
+     "rally": 15,
+     "gt_index": 13,
+     "pred": "far",
+     "truth": "far",
+     "painted": "far",
+     "source": "scoreboard",
+     "call": "OUT"
+    },
+    {
+     "rally": 16,
+     "gt_index": 14,
+     "pred": "near",
+     "truth": "far",
+     "painted": "near",
+     "source": "scoreboard",
+     "call": "IN"
+    },
+    {
+     "rally": 17,
+     "gt_index": 15,
+     "pred": "far",
+     "truth": "near",
+     "painted": "far",
+     "source": "scoreboard",
+     "call": "OUT"
+    },
+    {
+     "rally": 18,
+     "gt_index": 16,
+     "pred": null,
+     "truth": null,
+     "painted": "far",
+     "source": "scoreboard",
+     "call": null
+    },
+    {
+     "rally": 19,
+     "gt_index": 17,
+     "pred": "far",
+     "truth": "near",
+     "painted": "far",
+     "source": "physics",
+     "call": "IN"
+    },
+    {
+     "rally": 20,
+     "gt_index": 18,
+     "pred": "far",
+     "truth": null,
+     "painted": "far",
+     "source": "scoreboard",
+     "call": "IN"
+    },
+    {
+     "rally": 21,
+     "gt_index": 19,
+     "pred": "far",
+     "truth": "near",
+     "painted": "near",
+     "source": "scoreboard",
+     "call": "IN"
+    },
+    {
+     "rally": 22,
+     "gt_index": 20,
+     "pred": "near",
+     "truth": "far",
+     "painted": "near",
+     "source": "physics",
+     "call": "IN"
+    },
+    {
+     "rally": 23,
+     "gt_index": 22,
+     "pred": "far",
+     "truth": null,
+     "painted": "near",
+     "source": "scoreboard",
+     "call": "IN"
+    },
+    {
+     "rally": 24,
+     "gt_index": 23,
+     "pred": "near",
+     "truth": "near",
+     "painted": "far",
+     "source": "physics",
+     "call": "IN"
+    },
+    {
+     "rally": 25,
+     "gt_index": 25,
+     "pred": "far",
+     "truth": "far",
+     "painted": "near",
+     "source": "physics",
+     "call": "OUT"
+    },
+    {
+     "rally": 26,
+     "gt_index": 25,
+     "pred": "far",
+     "truth": "far",
+     "painted": "near",
+     "source": "scoreboard",
+     "call": "OUT"
+    },
+    {
+     "rally": 27,
+     "gt_index": 26,
+     "pred": "near",
+     "truth": null,
+     "painted": "far",
+     "source": "scoreboard",
+     "call": "IN"
+    },
+    {
+     "rally": 28,
+     "gt_index": 27,
+     "pred": "far",
+     "truth": "near",
+     "painted": "far",
+     "source": "scoreboard",
+     "call": "IN"
+    },
+    {
+     "rally": 29,
+     "gt_index": 28,
+     "pred": "near",
+     "truth": "near",
+     "painted": "near",
+     "source": "scoreboard",
+     "call": "IN"
+    },
+    {
+     "rally": 30,
+     "gt_index": 29,
+     "pred": "near",
+     "truth": "far",
+     "painted": "far",
+     "source": "scoreboard",
+     "call": "OUT"
+    },
+    {
+     "rally": 31,
+     "gt_index": 30,
+     "pred": "far",
+     "truth": "far",
+     "painted": "far",
+     "source": "physics",
+     "call": "OUT"
+    },
+    {
+     "rally": 32,
+     "gt_index": 30,
+     "pred": "near",
+     "truth": "far",
+     "painted": "far",
+     "source": "physics",
+     "call": "OUT"
+    },
+    {
+     "rally": 33,
+     "gt_index": 32,
+     "pred": "near",
+     "truth": null,
+     "painted": "near",
+     "source": "scoreboard",
+     "call": "IN"
+    },
+    {
+     "rally": 34,
+     "gt_index": 33,
+     "pred": "near",
+     "truth": null,
+     "painted": "far",
+     "source": "physics",
+     "call": "IN"
+    },
+    {
+     "rally": 35,
+     "gt_index": 35,
+     "pred": "far",
+     "truth": null,
+     "painted": "far",
+     "source": "scoreboard",
+     "call": "IN"
+    }
+   ]
+  },
+  "after_with_scoreboard": {
+   "rallies_detected": 36,
+   "matched_to_real_rallies": 36,
+   "with_known_truth": 25,
+   "decided": 29,
+   "coverage": 0.806,
+   "decided_with_known_truth": 18,
+   "correct": 10,
+   "precision": 0.556,
+   "accuracy_over_known": 0.4,
+   "agrees_with_painted_scoreboard": 0.0,
+   "rows": [
+    {
+     "rally": 0,
+     "gt_index": 1,
+     "pred": "far",
+     "truth": null,
+     "painted": "near",
+     "source": "scoreboard",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 1,
+     "gt_index": 2,
+     "pred": "near",
+     "truth": null,
+     "painted": "far",
+     "source": "scoreboard",
+     "call": null
+    },
+    {
+     "rally": 2,
+     "gt_index": 3,
+     "pred": "near",
+     "truth": null,
+     "painted": "far",
+     "source": "scoreboard",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 3,
+     "gt_index": 4,
+     "pred": null,
+     "truth": "far",
+     "painted": "far",
+     "source": "unclear",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 4,
+     "gt_index": 4,
+     "pred": null,
+     "truth": "far",
+     "painted": "far",
+     "source": "unclear",
+     "call": null
+    },
+    {
+     "rally": 5,
+     "gt_index": 4,
+     "pred": "near",
+     "truth": "far",
+     "painted": "far",
+     "source": "scoreboard",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 6,
+     "gt_index": 5,
+     "pred": "far",
+     "truth": "far",
+     "painted": "near",
+     "source": "scoreboard",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 7,
+     "gt_index": 6,
+     "pred": null,
+     "truth": "near",
+     "painted": "far",
+     "source": "unclear",
+     "call": null
+    },
+    {
+     "rally": 8,
+     "gt_index": 6,
+     "pred": "near",
+     "truth": "near",
+     "painted": "far",
+     "source": "scoreboard",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 9,
+     "gt_index": 7,
+     "pred": "near",
+     "truth": null,
+     "painted": "far",
+     "source": "scoreboard",
+     "call": "IN"
+    },
+    {
+     "rally": 10,
+     "gt_index": 8,
+     "pred": "near",
+     "truth": "far",
+     "painted": "far",
+     "source": "scoreboard",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 11,
+     "gt_index": 9,
+     "pred": "near",
+     "truth": "far",
+     "painted": "far",
+     "source": "scoreboard",
+     "call": "IN"
+    },
+    {
+     "rally": 12,
+     "gt_index": 10,
+     "pred": "near",
+     "truth": "near",
+     "painted": "far",
+     "source": "scoreboard",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 13,
+     "gt_index": 11,
+     "pred": "near",
+     "truth": "near",
+     "painted": "far",
+     "source": "scoreboard",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 14,
+     "gt_index": 12,
+     "pred": "far",
+     "truth": "near",
+     "painted": "near",
+     "source": "scoreboard",
+     "call": null
+    },
+    {
+     "rally": 15,
+     "gt_index": 13,
+     "pred": "near",
+     "truth": "far",
+     "painted": "far",
+     "source": "scoreboard",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 16,
+     "gt_index": 14,
+     "pred": "far",
+     "truth": "far",
+     "painted": "near",
+     "source": "scoreboard",
+     "call": "OUT"
+    },
+    {
+     "rally": 17,
+     "gt_index": 15,
+     "pred": "near",
+     "truth": "near",
+     "painted": "far",
+     "source": "scoreboard",
+     "call": "OUT"
+    },
+    {
+     "rally": 18,
+     "gt_index": 16,
+     "pred": "near",
+     "truth": null,
+     "painted": "far",
+     "source": "scoreboard",
+     "call": null
+    },
+    {
+     "rally": 19,
+     "gt_index": 17,
+     "pred": "near",
+     "truth": "near",
+     "painted": "far",
+     "source": "landing",
+     "call": "OUT"
+    },
+    {
+     "rally": 20,
+     "gt_index": 18,
+     "pred": "near",
+     "truth": null,
+     "painted": "far",
+     "source": "scoreboard",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 21,
+     "gt_index": 19,
+     "pred": "far",
+     "truth": "near",
+     "painted": "near",
+     "source": "scoreboard",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 22,
+     "gt_index": 20,
+     "pred": null,
+     "truth": "far",
+     "painted": "near",
+     "source": "unclear",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 23,
+     "gt_index": 22,
+     "pred": "far",
+     "truth": null,
+     "painted": "near",
+     "source": "scoreboard",
+     "call": null
+    },
+    {
+     "rally": 24,
+     "gt_index": 23,
+     "pred": "near",
+     "truth": "near",
+     "painted": "far",
+     "source": "landing",
+     "call": "IN"
+    },
+    {
+     "rally": 25,
+     "gt_index": 25,
+     "pred": null,
+     "truth": "far",
+     "painted": "near",
+     "source": "unclear",
+     "call": null
+    },
+    {
+     "rally": 26,
+     "gt_index": 25,
+     "pred": "far",
+     "truth": "far",
+     "painted": "near",
+     "source": "scoreboard",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 27,
+     "gt_index": 26,
+     "pred": "near",
+     "truth": null,
+     "painted": "far",
+     "source": "scoreboard",
+     "call": "IN"
+    },
+    {
+     "rally": 28,
+     "gt_index": 27,
+     "pred": "near",
+     "truth": "near",
+     "painted": "far",
+     "source": "scoreboard",
+     "call": null
+    },
+    {
+     "rally": 29,
+     "gt_index": 28,
+     "pred": "far",
+     "truth": "near",
+     "painted": "near",
+     "source": "scoreboard",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 30,
+     "gt_index": 29,
+     "pred": "near",
+     "truth": "far",
+     "painted": "far",
+     "source": "scoreboard",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 31,
+     "gt_index": 30,
+     "pred": null,
+     "truth": "far",
+     "painted": "far",
+     "source": "unclear",
+     "call": "IN"
+    },
+    {
+     "rally": 32,
+     "gt_index": 30,
+     "pred": null,
+     "truth": "far",
+     "painted": "far",
+     "source": "unclear",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 33,
+     "gt_index": 32,
+     "pred": "far",
+     "truth": null,
+     "painted": "near",
+     "source": "scoreboard",
+     "call": "IN"
+    },
+    {
+     "rally": 34,
+     "gt_index": 33,
+     "pred": "near",
+     "truth": null,
+     "painted": "far",
+     "source": "landing",
+     "call": "IN"
+    },
+    {
+     "rally": 35,
+     "gt_index": 35,
+     "pred": "near",
+     "truth": null,
+     "painted": "far",
+     "source": "scoreboard",
+     "call": "IN"
+    }
+   ]
+  },
+  "after_without_scoreboard": {
+   "rallies_detected": 36,
+   "matched_to_real_rallies": 36,
+   "with_known_truth": 25,
+   "decided": 10,
+   "coverage": 0.278,
+   "decided_with_known_truth": 6,
+   "correct": 6,
+   "precision": 1.0,
+   "accuracy_over_known": 0.24,
+   "agrees_with_painted_scoreboard": 0.2,
+   "rows": [
+    {
+     "rally": 0,
+     "gt_index": 1,
+     "pred": null,
+     "truth": null,
+     "painted": "near",
+     "source": "unclear",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 1,
+     "gt_index": 2,
+     "pred": null,
+     "truth": null,
+     "painted": "far",
+     "source": "unclear",
+     "call": null
+    },
+    {
+     "rally": 2,
+     "gt_index": 3,
+     "pred": null,
+     "truth": null,
+     "painted": "far",
+     "source": "unclear",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 3,
+     "gt_index": 4,
+     "pred": null,
+     "truth": "far",
+     "painted": "far",
+     "source": "unclear",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 4,
+     "gt_index": 4,
+     "pred": null,
+     "truth": "far",
+     "painted": "far",
+     "source": "unclear",
+     "call": null
+    },
+    {
+     "rally": 5,
+     "gt_index": 4,
+     "pred": null,
+     "truth": "far",
+     "painted": "far",
+     "source": "unclear",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 6,
+     "gt_index": 5,
+     "pred": null,
+     "truth": "far",
+     "painted": "near",
+     "source": "unclear",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 7,
+     "gt_index": 6,
+     "pred": null,
+     "truth": "near",
+     "painted": "far",
+     "source": "unclear",
+     "call": null
+    },
+    {
+     "rally": 8,
+     "gt_index": 6,
+     "pred": null,
+     "truth": "near",
+     "painted": "far",
+     "source": "unclear",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 9,
+     "gt_index": 7,
+     "pred": "near",
+     "truth": null,
+     "painted": "far",
+     "source": "landing",
+     "call": "IN"
+    },
+    {
+     "rally": 10,
+     "gt_index": 8,
+     "pred": null,
+     "truth": "far",
+     "painted": "far",
+     "source": "unclear",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 11,
+     "gt_index": 9,
+     "pred": null,
+     "truth": "far",
+     "painted": "far",
+     "source": "unclear",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 12,
+     "gt_index": 10,
+     "pred": null,
+     "truth": "near",
+     "painted": "far",
+     "source": "unclear",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 13,
+     "gt_index": 11,
+     "pred": null,
+     "truth": "near",
+     "painted": "far",
+     "source": "unclear",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 14,
+     "gt_index": 12,
+     "pred": "near",
+     "truth": "near",
+     "painted": "near",
+     "source": "landing",
+     "call": "OUT"
+    },
+    {
+     "rally": 15,
+     "gt_index": 13,
+     "pred": null,
+     "truth": "far",
+     "painted": "far",
+     "source": "unclear",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 16,
+     "gt_index": 14,
+     "pred": "far",
+     "truth": "far",
+     "painted": "near",
+     "source": "landing",
+     "call": "OUT"
+    },
+    {
+     "rally": 17,
+     "gt_index": 15,
+     "pred": "near",
+     "truth": "near",
+     "painted": "far",
+     "source": "landing",
+     "call": "OUT"
+    },
+    {
+     "rally": 18,
+     "gt_index": 16,
+     "pred": null,
+     "truth": null,
+     "painted": "far",
+     "source": "unclear",
+     "call": null
+    },
+    {
+     "rally": 19,
+     "gt_index": 17,
+     "pred": "near",
+     "truth": "near",
+     "painted": "far",
+     "source": "landing",
+     "call": "OUT"
+    },
+    {
+     "rally": 20,
+     "gt_index": 18,
+     "pred": null,
+     "truth": null,
+     "painted": "far",
+     "source": "unclear",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 21,
+     "gt_index": 19,
+     "pred": null,
+     "truth": "near",
+     "painted": "near",
+     "source": "unclear",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 22,
+     "gt_index": 20,
+     "pred": null,
+     "truth": "far",
+     "painted": "near",
+     "source": "unclear",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 23,
+     "gt_index": 22,
+     "pred": null,
+     "truth": null,
+     "painted": "near",
+     "source": "unclear",
+     "call": null
+    },
+    {
+     "rally": 24,
+     "gt_index": 23,
+     "pred": "near",
+     "truth": "near",
+     "painted": "far",
+     "source": "landing",
+     "call": "IN"
+    },
+    {
+     "rally": 25,
+     "gt_index": 25,
+     "pred": null,
+     "truth": "far",
+     "painted": "near",
+     "source": "unclear",
+     "call": null
+    },
+    {
+     "rally": 26,
+     "gt_index": 25,
+     "pred": null,
+     "truth": "far",
+     "painted": "near",
+     "source": "unclear",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 27,
+     "gt_index": 26,
+     "pred": "near",
+     "truth": null,
+     "painted": "far",
+     "source": "landing",
+     "call": "IN"
+    },
+    {
+     "rally": 28,
+     "gt_index": 27,
+     "pred": null,
+     "truth": "near",
+     "painted": "far",
+     "source": "unclear",
+     "call": null
+    },
+    {
+     "rally": 29,
+     "gt_index": 28,
+     "pred": null,
+     "truth": "near",
+     "painted": "near",
+     "source": "unclear",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 30,
+     "gt_index": 29,
+     "pred": "far",
+     "truth": "far",
+     "painted": "far",
+     "source": "officials",
+     "call": "OUT"
+    },
+    {
+     "rally": 31,
+     "gt_index": 30,
+     "pred": null,
+     "truth": "far",
+     "painted": "far",
+     "source": "unclear",
+     "call": "IN"
+    },
+    {
+     "rally": 32,
+     "gt_index": 30,
+     "pred": null,
+     "truth": "far",
+     "painted": "far",
+     "source": "unclear",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 33,
+     "gt_index": 32,
+     "pred": null,
+     "truth": null,
+     "painted": "near",
+     "source": "unclear",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 34,
+     "gt_index": 33,
+     "pred": "near",
+     "truth": null,
+     "painted": "far",
+     "source": "landing",
+     "call": "IN"
+    },
+    {
+     "rally": 35,
+     "gt_index": 35,
+     "pred": "near",
+     "truth": null,
+     "painted": "far",
+     "source": "landing",
+     "call": "IN"
+    }
+   ]
+  },
+  "after_landing_only": {
+   "rallies_detected": 36,
+   "matched_to_real_rallies": 36,
+   "with_known_truth": 25,
+   "decided": 9,
+   "coverage": 0.25,
+   "decided_with_known_truth": 5,
+   "correct": 5,
+   "precision": 1.0,
+   "accuracy_over_known": 0.2,
+   "agrees_with_painted_scoreboard": 0.111,
+   "rows": [
+    {
+     "rally": 0,
+     "gt_index": 1,
+     "pred": null,
+     "truth": null,
+     "painted": "near",
+     "source": "unclear",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 1,
+     "gt_index": 2,
+     "pred": null,
+     "truth": null,
+     "painted": "far",
+     "source": "unclear",
+     "call": null
+    },
+    {
+     "rally": 2,
+     "gt_index": 3,
+     "pred": null,
+     "truth": null,
+     "painted": "far",
+     "source": "unclear",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 3,
+     "gt_index": 4,
+     "pred": null,
+     "truth": "far",
+     "painted": "far",
+     "source": "unclear",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 4,
+     "gt_index": 4,
+     "pred": null,
+     "truth": "far",
+     "painted": "far",
+     "source": "unclear",
+     "call": null
+    },
+    {
+     "rally": 5,
+     "gt_index": 4,
+     "pred": null,
+     "truth": "far",
+     "painted": "far",
+     "source": "unclear",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 6,
+     "gt_index": 5,
+     "pred": null,
+     "truth": "far",
+     "painted": "near",
+     "source": "unclear",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 7,
+     "gt_index": 6,
+     "pred": null,
+     "truth": "near",
+     "painted": "far",
+     "source": "unclear",
+     "call": null
+    },
+    {
+     "rally": 8,
+     "gt_index": 6,
+     "pred": null,
+     "truth": "near",
+     "painted": "far",
+     "source": "unclear",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 9,
+     "gt_index": 7,
+     "pred": "near",
+     "truth": null,
+     "painted": "far",
+     "source": "landing",
+     "call": "IN"
+    },
+    {
+     "rally": 10,
+     "gt_index": 8,
+     "pred": null,
+     "truth": "far",
+     "painted": "far",
+     "source": "unclear",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 11,
+     "gt_index": 9,
+     "pred": null,
+     "truth": "far",
+     "painted": "far",
+     "source": "unclear",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 12,
+     "gt_index": 10,
+     "pred": null,
+     "truth": "near",
+     "painted": "far",
+     "source": "unclear",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 13,
+     "gt_index": 11,
+     "pred": null,
+     "truth": "near",
+     "painted": "far",
+     "source": "unclear",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 14,
+     "gt_index": 12,
+     "pred": "near",
+     "truth": "near",
+     "painted": "near",
+     "source": "landing",
+     "call": "OUT"
+    },
+    {
+     "rally": 15,
+     "gt_index": 13,
+     "pred": null,
+     "truth": "far",
+     "painted": "far",
+     "source": "unclear",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 16,
+     "gt_index": 14,
+     "pred": "far",
+     "truth": "far",
+     "painted": "near",
+     "source": "landing",
+     "call": "OUT"
+    },
+    {
+     "rally": 17,
+     "gt_index": 15,
+     "pred": "near",
+     "truth": "near",
+     "painted": "far",
+     "source": "landing",
+     "call": "OUT"
+    },
+    {
+     "rally": 18,
+     "gt_index": 16,
+     "pred": null,
+     "truth": null,
+     "painted": "far",
+     "source": "unclear",
+     "call": null
+    },
+    {
+     "rally": 19,
+     "gt_index": 17,
+     "pred": "near",
+     "truth": "near",
+     "painted": "far",
+     "source": "landing",
+     "call": "OUT"
+    },
+    {
+     "rally": 20,
+     "gt_index": 18,
+     "pred": null,
+     "truth": null,
+     "painted": "far",
+     "source": "unclear",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 21,
+     "gt_index": 19,
+     "pred": null,
+     "truth": "near",
+     "painted": "near",
+     "source": "unclear",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 22,
+     "gt_index": 20,
+     "pred": null,
+     "truth": "far",
+     "painted": "near",
+     "source": "unclear",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 23,
+     "gt_index": 22,
+     "pred": null,
+     "truth": null,
+     "painted": "near",
+     "source": "unclear",
+     "call": null
+    },
+    {
+     "rally": 24,
+     "gt_index": 23,
+     "pred": "near",
+     "truth": "near",
+     "painted": "far",
+     "source": "landing",
+     "call": "IN"
+    },
+    {
+     "rally": 25,
+     "gt_index": 25,
+     "pred": null,
+     "truth": "far",
+     "painted": "near",
+     "source": "unclear",
+     "call": null
+    },
+    {
+     "rally": 26,
+     "gt_index": 25,
+     "pred": null,
+     "truth": "far",
+     "painted": "near",
+     "source": "unclear",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 27,
+     "gt_index": 26,
+     "pred": "near",
+     "truth": null,
+     "painted": "far",
+     "source": "landing",
+     "call": "IN"
+    },
+    {
+     "rally": 28,
+     "gt_index": 27,
+     "pred": null,
+     "truth": "near",
+     "painted": "far",
+     "source": "unclear",
+     "call": null
+    },
+    {
+     "rally": 29,
+     "gt_index": 28,
+     "pred": null,
+     "truth": "near",
+     "painted": "near",
+     "source": "unclear",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 30,
+     "gt_index": 29,
+     "pred": null,
+     "truth": "far",
+     "painted": "far",
+     "source": "unclear",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 31,
+     "gt_index": 30,
+     "pred": null,
+     "truth": "far",
+     "painted": "far",
+     "source": "unclear",
+     "call": "IN"
+    },
+    {
+     "rally": 32,
+     "gt_index": 30,
+     "pred": null,
+     "truth": "far",
+     "painted": "far",
+     "source": "unclear",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 33,
+     "gt_index": 32,
+     "pred": null,
+     "truth": null,
+     "painted": "near",
+     "source": "unclear",
+     "call": "CLOSE"
+    },
+    {
+     "rally": 34,
+     "gt_index": 33,
+     "pred": "near",
+     "truth": null,
+     "painted": "far",
+     "source": "landing",
+     "call": "IN"
+    },
+    {
+     "rally": 35,
+     "gt_index": 35,
+     "pred": "near",
+     "truth": null,
+     "painted": "far",
+     "source": "landing",
+     "call": "IN"
+    }
+   ]
+  }
+ },
+ "officials": {
+  "rallies": 36,
+  "judges_visible": 33,
+  "signal_read": 1,
+  "frames_after_median": 4.0
+ },
+ "sources_after": {
+  "scoreboard": 26,
+  "officials": 0,
+  "landing": 3,
+  "unclear": 7
+ },
+ "ratings_after": {
+  "good": 34,
+  "ok": 63,
+  "fix": 21
+ }
+}

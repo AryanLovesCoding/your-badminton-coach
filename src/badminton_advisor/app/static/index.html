@@ -3,167 +3,286 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#1d6a4c" />
-  <title>Rally Read: call the shot from one frame</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22%3E%3Crect width=%2248%22 height=%2248%22 rx=%2210%22 fill=%22%231d6a4c%22/%3E%3Cg transform=%22rotate(-140 24 24) translate(0 2)%22 stroke=%22%231b201d%22 stroke-width=%222.2%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M17 31 L9 8 Q12.75 3 16.5 6.5 Q20.25 2.5 24 6 Q27.75 2.5 31.5 6.5 Q35.25 3 39 8 L31 31 Z%22 fill=%22%23fbf8f0%22/%3E%3Cpath d=%22M16.5 31 h15 v3 h-15 Z%22 fill=%22%23d3313a%22/%3E%3Cpath d=%22M16.5 34 a7.5 7.5 0 0 0 15 0 Z%22 fill=%22%23dba45e%22/%3E%3C/g%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="/static/style.css?v=2.2" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>Your Badminton Coach: shot advice from a photo, coaching from a match</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M9 4h14l-3.2 15h-7.6z%22 fill=%22%231f7a56%22/%3E%3Cpath d=%22M12.2 19h7.6v2.2h-7.6z%22 fill=%22%2316231c%22/%3E%3Cpath d=%22M12.2 21.2h7.6a3.8 3.8 0 0 1-7.6 0z%22 fill=%22%231f7a56%22/%3E%3Cpath d=%22M14 5.5l.9 12.5M18 5.5l-.9 12.5%22 stroke=%22%23fff%22 stroke-width=%221%22 opacity=%22.55%22/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/static/style.css?v=6.0" />
   <script type="importmap">
     { "imports": { "three": "/static/vendor/three.module.min.js", "three/addons/": "/static/vendor/" } }
   </script>
 </head>
-<body>
-  <!-- shared glyphs -->
+<body class="no-plan">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <symbol id="i-shuttle" viewBox="0 0 48 48">
-      <g stroke="currentColor" stroke-width="2.4" stroke-linejoin="round">
-        <path d="M17 31 L9 8 Q12.75 3 16.5 6.5 Q20.25 2.5 24 6 Q27.75 2.5 31.5 6.5 Q35.25 3 39 8 L31 31 Z" fill="#fbf8f0"/>
-        <path d="M19.5 31 L14.5 6.6 M24 31 V6 M28.5 31 L33.5 6.6" fill="none" stroke-width="1.4"/>
-        <path d="M12.4 18.5 Q24 21 35.6 18.5" fill="none" stroke-width="1.4"/>
-        <path d="M16.5 31 h15 v3 h-15 Z" fill="#d3313a"/>
-        <path d="M16.5 34 a7.5 7.5 0 0 0 15 0 Z" fill="#dba45e"/>
-      </g>
+    <symbol id="court-drawing" viewBox="140 70 520 390">
+      <polygon points="507.4,84.2 292.6,84.2 156.7,440.8 643.3,440.8" fill="#f2f7f4"/>
+      <path d="M507.4 84.2L292.6 84.2 M643.3 440.8L156.7 440.8 M507.4 84.2L643.3 440.8 M292.6 84.2L156.7 440.8 M491.2 84.2L606.6 440.8 M308.8 84.2L193.4 440.8 M533.7 153.2L266.3 153.2 M568.3 243.9L231.7 243.9 M510.9 93.4L289.1 93.4 M627.0 398.0L173.0 398.0 M400.0 84.2L400.0 153.2 M400.0 243.9L400.0 440.8" fill="none" stroke="#1f7a56" stroke-width="2" stroke-linecap="round"/>
+      <path d="M553.9 193.4L560.8 123.2L239.2 123.2L246.1 193.4" fill="none" stroke="#16231c" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M239.2 123.2L246.1 193.4 M553.9 193.4 L560.8 123.2" stroke="#16231c" stroke-width="2"/>
+      <path d="M241 141H558M243 159H557M244.5 177H555.5" stroke="#16231c" stroke-width="1" opacity=".25"/>
     </symbol>
   </svg>
 
-  <header class="bar">
-    <a class="mark" href="/" aria-label="Rally Read home">
-      <svg class="logo" viewBox="0 0 64 48" aria-hidden="true">
-        <g class="logo-speed" stroke="#d3313a" stroke-width="3" stroke-linecap="round"><path d="M3 40 L13 34"/><path d="M8 46 L16 41"/></g>
-        <g class="logo-shuttle" transform="translate(12 0) rotate(-140 24 24) translate(0 2)">
-          <g stroke="#1b201d" stroke-width="2.4" stroke-linejoin="round">
-            <path d="M17 31 L9 8 Q12.75 3 16.5 6.5 Q20.25 2.5 24 6 Q27.75 2.5 31.5 6.5 Q35.25 3 39 8 L31 31 Z" fill="#fbf8f0"/>
-            <path d="M19.5 31 L14.5 6.6 M24 31 V6 M28.5 31 L33.5 6.6" fill="none" stroke-width="1.4"/>
-            <path d="M12.4 18.5 Q24 21 35.6 18.5" fill="none" stroke-width="1.4"/>
-            <path d="M16.5 31 h15 v3 h-15 Z" fill="#d3313a"/>
-            <path d="M16.5 34 a7.5 7.5 0 0 0 15 0 Z" fill="#dba45e"/>
-          </g>
-        </g>
-      </svg>
-      <span class="word">Rally Read</span>
-    </a>
+  <header class="top">
+    <a class="mark" href="/" aria-label="Your Badminton Coach, home"><span aria-hidden="true">Your B<span class="ai">a</span>dm<span class="ai">i</span>nton Coach</span></a>
     <nav class="modes" role="tablist" aria-label="Mode">
-      <button role="tab" id="tab-photo" aria-selected="true" class="on">From a photo</button>
+      <button role="tab" id="tab-photo" aria-selected="true" class="on">Photo</button>
+      <button role="tab" id="tab-video" aria-selected="false">Match video</button>
       <button role="tab" id="tab-play" aria-selected="false">Playground</button>
-      <span class="slider" aria-hidden="true"></span>
     </nav>
-    <button class="sound" id="sound" type="button" aria-pressed="false" title="Sound effects (off)">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9h4l5-4v14l-5-4H4z"/><path class="on-w" d="M16 9.5a3.5 3.5 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/><path class="off-x" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>
-      <span class="sr">Sound effects</span>
-    </button>
-    <label class="upload" for="file">Upload a frame</label>
-    <input id="file" type="file" accept="image/*" hidden />
+    <label class="action up-photo" for="file" id="up-photo-label">Upload a photo</label>
+    <label class="action up-video" for="vfile">Upload a video</label>
+    <input id="file" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.heic,.heif,.avif,.gif,.bmp,.tif,.tiff" hidden />
+    <input id="vfile" type="file" accept="video/*,.mov,.mp4,.m4v,.webm,.mkv,.avi" hidden />
   </header>
 
-  <main class="grid">
-    <section class="stage-col">
-      <!-- photo stage: a court mat with a white boundary line around the frame -->
-      <div class="stage" id="photo-stage">
-        <div class="drop" id="drop">
-          <div class="drop-court" aria-hidden="true"></div>
-          <div class="drop-inner">
-            <svg class="drop-shuttle" aria-hidden="true"><use href="#i-shuttle"/></svg>
-            <h2>Drop a rally frame. We'll call the shot.</h2>
-            <p>Any broadcast-style photo works: the whole court, both players, and the shuttle in the air.</p>
-            <label class="btn" for="file">Choose an image</label>
-          </div>
-        </div>
-        <div class="photo hidden" id="photo">
-          <canvas id="photo-canvas"></canvas>
-          <div class="scan hidden" id="scan"><i></i><div class="scan-call"><svg aria-hidden="true"><use href="#i-shuttle"/></svg><span id="scan-text">Reading the court…</span></div></div>
-          <div class="reject hidden" id="reject"></div>
-          <div class="drop-veil" aria-hidden="true"><span>Let go to call it</span></div>
-        </div>
+  <!-- ======================= Photo mode and the Playground (app.js) ======================= -->
+  <main class="pmode" id="pmode">
+    <section class="hero" id="photo-stage">
+      <div class="drop" id="drop">
+        <svg class="drop-court" aria-hidden="true"><use href="#court-drawing"/></svg>
+        <h1>Drop a frame from a rally, with the whole court and both players in view.</h1>
+        <label class="btn" for="file">Choose a photo</label>
+        <p class="small">JPEG, PNG, HEIC, WebP or AVIF. You can also drop a photo anywhere on this page.</p>
+        <p class="drop-err hidden" id="drop-err" role="alert"></p>
       </div>
 
-      <!-- 3-D court in the hall -->
-      <div class="court-wrap" id="court-wrap">
-        <div class="court-tools">
-          <span class="tools-label">Aim with</span>
-          <div class="shot-pick" id="shot-pick" role="group" aria-label="Shot type for the dragged target"></div>
-        </div>
-        <div class="court-box">
-          <div id="three" class="three"></div>
-          <p class="court-empty">An empty court. Upload a frame, or open the <b>Playground</b> to put two players on it.</p>
-          <div class="hud">
-            <div class="seg" role="group" aria-label="View">
-              <button id="v-3d" class="on">3D</button><button id="v-top">Top-down</button>
-            </div>
-            <button class="ghost" id="replay" title="Replay the rally">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg>Replay
-            </button>
-          </div>
+      <div class="footage hidden" id="photo">
+        <canvas id="photo-canvas" aria-label="Your photo with the recommended shot drawn on the court"></canvas>
+        <div id="three" class="three" aria-label="3D court"></div>
+        <div class="view-tools play-only">
+          <div class="seg" role="group" aria-label="View"><button id="v-3d" class="on" type="button">3D</button><button id="v-top" type="button">Top-down</button></div>
+          <button class="seg-btn" id="replay" type="button">Replay</button>
         </div>
         <div class="tip hidden" id="tip"></div>
-        <ol class="story" id="story" aria-label="The rally, step by step">
-          <li data-k="0"><svg class="ico ico-in" aria-hidden="true"><use href="#i-shuttle"/></svg><span>Incoming</span><p>-</p></li>
-          <li data-k="1"><svg class="ico ico-shot" aria-hidden="true"><use href="#i-shuttle"/></svg><span>Your shot</span><p>-</p></li>
-          <li data-k="2"><svg class="ico ico-rep" aria-hidden="true"><use href="#i-shuttle"/></svg><span>Their reply</span><p>-</p></li>
-          <li data-k="3"><svg class="ico ico-rec" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v4M12 16.5v4M3.5 12h4M16.5 12h4"/><circle cx="12" cy="12" r="2.2" class="dot"/></svg><span>Recover</span><p>-</p></li>
-        </ol>
-        <p class="hint" id="drag-hint">Drag the yellow target to try any landing spot. Drag a player or the red landing mark to change the rally.</p>
+
+        <article class="callcard" id="verdict" aria-live="polite">
+          <div class="cc-head">
+            <i class="cc-chip" aria-hidden="true"></i>
+            <div class="cc-call"><small id="cc-kicker">Your best shot</small><h2 id="cc-call">-</h2></div>
+            <div class="cc-pct"><b id="g-val">--</b><span id="cc-pct-label">win chance</span></div>
+          </div>
+          <p class="cc-hint" id="drag-hint">Drag the yellow ring to try another spot.</p>
+        </article>
+        <div class="alts" id="alts"><p>Other options</p><div id="alt-list"></div></div>
+
+        <div class="panel scan hidden" id="scan"><p id="scan-text">Finding the court, both players and the shuttle…</p><i class="bar" aria-hidden="true"></i></div>
+        <div class="panel reject hidden" id="reject" role="alert"></div>
+        <div class="drop-veil" aria-hidden="true"><span>Drop to analyse this photo instead</span></div>
       </div>
     </section>
 
-    <aside class="side">
-      <!-- umpire's scoreboard -->
-      <article class="verdict board" id="verdict">
-        <i class="bolt" aria-hidden="true"></i><i class="bolt" aria-hidden="true"></i>
-        <div class="sb-label"><span>WIN CHANCE</span><span class="sb-flag" aria-hidden="true"><svg viewBox="0 0 20 24"><path d="M3 23V2"/><path class="fl" d="M4 3h13l-3 4.5 3 4.5H4z"/></svg></span></div>
-        <div class="sb-main">
-          <div class="gauge">
-            <div class="flip" id="flip" aria-hidden="true"></div>
-            <span class="pc" aria-hidden="true">%</span>
-            <b id="g-val" class="sr">--</b>
-          </div>
-          <div class="v-text">
-            <h1 id="v-head">Waiting for serve</h1>
-            <p id="v-sub">Upload a frame or open the playground. We'll read the incoming shuttle, check you can reach it and call the shot most likely to win the rally.</p>
+    <section class="coach" id="coach" aria-live="polite">
+      <div class="coach-top">
+        <div class="call-text">
+          <p class="kicker" id="v-kicker"></p>
+          <h1 id="v-head"></h1>
+          <p class="odds" id="v-sub"></p>
+          <div class="meter" aria-hidden="true"><i id="g-fg"></i></div>
+          <p class="small" id="meter-label"></p>
+        </div>
+        <div class="explore">
+          <h2 class="photo-only">Try another spot</h2>
+          <h2 class="play-only">Set up the rally</h2>
+          <p class="small photo-only">Drag the yellow ring here or on the photo. Pick a shot type to compare one stroke everywhere.</p>
+          <p class="small play-only">Drag the players, the red landing mark or the yellow ring on the court above.</p>
+          <div class="explore-body">
+            <svg class="flat-court photo-only" id="flat-court" viewBox="0 0 200 330" role="img" aria-label="Top-down court: drag the yellow ring to choose where to aim"></svg>
+            <div class="explore-controls">
+              <div class="field photo-only"><span id="side-label">Advice for</span>
+                <div class="seg" role="group" aria-labelledby="side-label"><button type="button" id="side-near" class="on" aria-pressed="true">Near-side player</button><button type="button" id="side-far" aria-pressed="false">Far-side player</button></div>
+              </div>
+              <label class="field play-only">Incoming shot<select id="in-type"></select></label>
+              <div class="field"><span id="shot-pick-label">Shot type</span>
+                <div class="seg wrap" id="shot-pick" role="group" aria-labelledby="shot-pick-label"></div>
+              </div>
+            </div>
           </div>
         </div>
-        <svg class="sb-bar" viewBox="0 0 314.16 8" preserveAspectRatio="none" aria-hidden="true">
-          <line class="g-bg" x1="0" y1="4" x2="314.16" y2="4"/>
-          <line class="g-fg" id="g-fg" x1="0" y1="4" x2="314.16" y2="4"/>
-        </svg>
-      </article>
+      </div>
 
-      <!-- coach's tactics board -->
-      <section class="tactics">
-        <header><h2>Your options</h2><span class="muted" id="opt-note"></span></header>
-        <div id="options" class="options"></div>
-      </section>
-
-      <!-- umpire's score sheet -->
-      <section class="sheet two">
+      <div class="cols3">
         <div>
-          <header><h2>Reach</h2></header>
+          <h2>Your options</h2>
+          <table class="opts"><tbody id="options"></tbody></table>
+        </div>
+        <div>
+          <h2>What they'll probably send back</h2>
+          <div class="with-diagram">
+            <svg class="mini-court" id="reply-court" viewBox="0 0 64 136" role="img" aria-label="Where their reply is likely to land"></svg>
+            <p id="reply-text"></p>
+          </div>
+        </div>
+        <div>
+          <h2>Then get back here</h2>
+          <p id="rec-text"></p>
+          <p class="small" id="rec-note"></p>
+        </div>
+      </div>
+
+      <div class="cols3 details">
+        <div>
+          <h3>Can you get there?</h3>
           <dl class="kv" id="reach"></dl>
         </div>
         <div>
-          <header><h2>Opponent</h2><span class="pill" id="lvl">-</span></header>
-          <div class="levels" id="levels"></div>
+          <h3>Your level</h3>
+          <div id="lvl-you"></div>
         </div>
-      </section>
-
-      <section class="sheet settings">
-        <header><h2>Match settings</h2></header>
-        <div class="form">
-          <label>Your level<select id="in-acc"></select></label>
-          <label>Opponent level<select id="in-level"><option value="">Detect</option></select></label>
-          <label class="play-only">Incoming shot<select id="in-type"></select></label>
-          <label class="photo-only">Advise the<select id="in-side"><option value="near">near-side player</option><option value="far">far-side player</option></select></label>
+        <div>
+          <h3>Opponent's level</h3>
+          <div id="lvl-opp"></div>
         </div>
-      </section>
-
-      <details class="how">
-        <summary>How it works</summary>
-        <div class="fine">
-          <p>Win chances come from models trained on 79k strokes of pro singles (ShuttleSet). Your level sets how fast you move and how accurately you hit.</p>
-          <p>From one frame we fit the court lines, find both players and the shuttle, then fit a drag-based flight model to estimate where the shuttle lands. One frame leaves real uncertainty, shown as the red cloud and ellipse on the court.</p>
-          <p>The heat on the far half is your win chance for each landing spot. The red glow on your half is where their reply is likely to go.</p>
-        </div>
-      </details>
-    </aside>
+      </div>
+      <p class="howto">Win chances come from models trained on 79,410 strokes of professional singles (ShuttleSet). From one frame we fit the court lines, find both players and the shuttle, and fit a flight model to estimate where the shuttle lands, so the numbers carry real uncertainty. Your level sets how fast you move, how accurately you hit and which demanding shots (a jump smash, a tight net kill) we suggest; the opponent's level sets how much they struggle at the back and far from where they stand. Both sliders are continuous: in between two levels, the numbers are interpolated.</p>
+    </section>
   </main>
-  <script type="module" src="/static/app.js?v=2.2"></script>
+
+  <!-- ======================= Match video mode (video.js) ======================= -->
+  <main class="vmode" id="vmode" hidden>
+    <section class="hero v-drop-stage" id="v-drop-stage">
+      <div class="drop v-drop" id="v-drop">
+        <svg class="drop-court" aria-hidden="true"><use href="#court-drawing"/></svg>
+        <h1>Drop a rally or a whole match.</h1>
+        <p class="drop-sub">A TV broadcast or a phone on a tripod behind the baseline, as MP4, MOV or WebM.</p>
+        <div class="seg v-preset" role="radiogroup" aria-label="Analysis speed">
+          <label><input type="radio" name="v-preset" value="fast" checked /><span>Quick look</span></label>
+          <label><input type="radio" name="v-preset" value="detailed" /><span>Detailed</span></label>
+        </div>
+        <p class="small v-preset-note">A quick look takes about a fifth of the video's length. Detailed tracks more densely and takes about twice as long.</p>
+        <label class="btn" for="vfile">Choose a video</label>
+        <p class="small v-you">The advice is for the near-side player, nearest the camera. After an end change it follows whoever is on the near side.</p>
+      </div>
+      <div class="drop-veil" aria-hidden="true"><span>Drop to start the analysis</span></div>
+    </section>
+
+    <section class="v-progress hidden" id="v-progress" aria-live="polite">
+      <p class="small" id="vp-file">Your video</p>
+      <h1 id="vp-stage">Uploading…</h1>
+      <div class="vp-meter" aria-hidden="true"><i id="vp-bar"></i></div>
+      <p class="vp-line"><b id="vp-pct">0%</b><span id="vp-eta"></span></p>
+      <p class="small" id="vp-sub">Keep this tab open while it uploads. After that you can refresh; the job keeps running.</p>
+      <ol class="v-order" id="vp-order" aria-label="Stages">
+        <li data-st="upload">Uploading the video</li>
+        <li data-st="scan">Finding the rallies</li>
+        <li data-st="track">Tracking the shuttle and the players</li>
+        <li data-st="lines">Calling the lines</li>
+        <li data-st="coach">Writing the coach's notes</li>
+      </ol>
+      <button class="textbtn" id="vp-cancel" type="button">Stop the analysis</button>
+      <div class="v-failed hidden" id="vp-failed"></div>
+    </section>
+
+    <section class="v-report hidden" id="v-report">
+      <div class="v-hero" id="v-player">
+        <div class="v-screen" id="vc-screen">
+          <video id="vc-video" playsinline muted preload="metadata"></video>
+          <canvas id="vc-canvas" aria-hidden="true"></canvas>
+          <div class="callcard v-callout hidden" id="vc-callout"></div>
+          <p class="v-vid-err hidden" id="vc-err"></p>
+        </div>
+      </div>
+      <div class="transport">
+        <div class="tp-title"><h2 id="vc-title">Rally 1</h2><span class="v-result" id="vc-result"></span></div>
+        <div class="tp-buttons">
+          <button class="tbtn" id="vc-prev" type="button" title="Previous hit (left arrow key)">Previous hit</button>
+          <button class="tbtn primary" id="vc-play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M8 5.5l10 6.5-10 6.5z"/><path class="pa" d="M8.5 5.5v13M15.5 5.5v13"/></svg><span>Play rally</span></button>
+          <button class="tbtn" id="vc-next" type="button" title="Next hit (right arrow key)">Next hit</button>
+        </div>
+        <div class="v-strip" id="vc-strip" aria-label="Hits in this rally"></div>
+        <a class="textbtn" id="vc-dl" href="#" download hidden>Download clip</a>
+        <div class="tp-rallies" id="vc-rallynav" hidden>
+          <button class="tbtn" id="vc-rprev" type="button" title="Previous rally (P)">Previous rally</button>
+          <select id="vc-rsel" aria-label="Jump to a rally"></select>
+          <button class="tbtn" id="vc-rnext" type="button" title="Next rally (N)">Next rally</button>
+          <label class="tp-auto"><input type="checkbox" id="vc-auto" checked> Keep playing into the next rally</label>
+        </div>
+      </div>
+      <section class="v-clip hidden" id="v-clip" aria-live="polite"></section>
+
+      <div class="report">
+        <div class="rep-top">
+          <div class="rep-text">
+            <p class="kicker" id="v-kicker-video"></p>
+            <h1 id="v-headline"></h1>
+            <p class="rep-sub" id="vs-source"></p>
+            <p class="small" id="v-note">The advice is for the near-side player.</p>
+            <p class="small v-kind-row">Not right? Treat this video as
+              <span class="seg v-kind" role="group" aria-label="What is this video?"><button type="button" data-kind="rally">One rally</button><button type="button" data-kind="match">A whole match</button></span>
+            </p>
+          </div>
+          <div class="score match-only" id="v-score" aria-label="Points">
+            <div><b id="vs-you">0</b><span><i class="key you"></i>You</span></div>
+            <div><b id="vs-opp">0</b><span><i class="key opp"></i>Opponent</span></div>
+          </div>
+        </div>
+        <p class="v-exp hidden" id="v-exp"></p>
+        <section class="v-levels" id="v-levels" aria-label="Levels">
+          <div id="v-lvl-you"></div>
+          <div id="v-lvl-opp"></div>
+          <p class="small v-lvl-state" id="v-lvl-state" aria-live="polite"></p>
+        </section>
+
+        <section class="rallies match-only" id="v-tl-wrap">
+          <div class="sec-head"><h2>Every rally</h2><p class="small legend"><span><i class="key you"></i>your point</span><span><i class="key opp"></i>their point</span><span><i class="key unc"></i>too close to call</span><span><i class="key ring"></i>key moment</span></p></div>
+          <div class="v-timeline" id="v-timeline" role="list"></div>
+          <p class="small">Each tick is a rally, in order; taller ticks were longer rallies. Click one to watch it.</p>
+          <p class="small v-decided" id="v-decided"></p>
+          <div class="v-unclear hidden" id="v-unclear-wrap">
+            <h3>Not counted for either of you</h3>
+            <ol class="v-unclear-list" id="v-unclear"></ol>
+          </div>
+        </section>
+
+        <section class="v-fixes hidden" id="v-fix-wrap">
+          <div class="sec-head"><h2>Shots to fix</h2></div>
+          <p class="small" id="v-fix-sub"></p>
+          <ol class="v-fix-list" id="v-fix"></ol>
+        </section>
+
+        <div class="cols2">
+          <section class="v-notes">
+            <h2>Coach's notes</h2>
+            <p class="small" id="vn-sub"></p>
+            <div class="v-well hidden" id="v-well"><h3>What you did well</h3><p id="v-well-text"></p></div>
+            <ol class="v-takeaways" id="v-takeaways"></ol>
+          </section>
+          <section class="v-keys match-only" id="v-keys-wrap">
+            <h2>Key moments</h2>
+            <p class="small">Click one to watch it with the overlays.</p>
+            <ol class="v-keys-list" id="v-keys"></ol>
+          </section>
+          <section class="v-rallynote hidden rally-only" id="v-rallynote"></section>
+        </div>
+
+        <div class="cols2 shots-row">
+          <section class="v-shots">
+            <div class="sec-head"><h2 id="vs-shots-title">Shot by shot</h2><p class="small" id="vs-shots-note"></p></div>
+            <ol class="v-shotlist" id="v-shotlist"></ol>
+          </section>
+          <section class="v-side">
+            <div class="v-rallynote-m match-only" id="v-rallynote-m"></div>
+            <div class="v-wintl" id="v-wintl-wrap"><h2>Your chance of winning the rally</h2><p class="small">After each shot, from the win-chance model. The dashed line is even odds.</p><div id="v-wintl"></div></div>
+          </section>
+        </div>
+
+        <section class="v-stats match-only" id="v-stats">
+          <h2>The numbers</h2>
+          <div class="stat-grid">
+            <article class="v-stat"><h3>Head to head</h3><div id="v-h2h"></div></article>
+            <article class="v-stat"><h3>How you lost points</h3><div id="st-lost"></div></article>
+            <article class="v-stat"><h3>Points won by rally length</h3><div id="st-length"></div></article>
+            <article class="v-stat"><h3 id="st-shots-title">Win chance given away per shot</h3><p class="small" id="st-shots-sub">Average across your shots of each type. Lower is better.</p><div id="st-shots"></div></article>
+            <article class="v-stat"><h3 id="st-recovery-title">Recovery</h3><div id="st-recovery"></div></article>
+            <article class="v-stat v-courts"><h3>On the court</h3>
+              <div class="seg v-courtseg" role="group" aria-label="Court map"><button class="on" data-map="ends" type="button">Point endings</button><button data-map="opp" type="button">Their winners</button><button data-map="cover" type="button">Your position</button></div>
+              <div id="st-court"></div><p class="small" id="st-court-note"></p></article>
+          </div>
+        </section>
+        <p class="v-again"><label class="btn" for="vfile">Analyse another video</label></p>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/static/app.js?v=6.0"></script>
+  <script type="module" src="/static/video.js?v=6.0"></script>
 </body>
 </html>

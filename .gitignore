@@ -23,8 +23,14 @@ data/real_frames/
 reports/figures/*_real*
 reports/figures/real_overlays/
 !models/shuttle_net.pt
+test_videos/
 
 # local archives and test frames (not for the repo)
 *.tar.gz
 *.zip
 real_*.jpg
+test_videos/
+
+# local screenshots that can contain broadcast footage
+reports/figures/e2e/
+reports/figures/local/

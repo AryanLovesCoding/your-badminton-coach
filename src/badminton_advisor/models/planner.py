@@ -15,7 +15,7 @@ from collections import OrderedDict
 import numpy as np
 import pandas as pd
 
-from ..config import ATTACKING_SHOTS, NET_Y, SHOT_LABELS, SHOT_TYPES, SKILL_LEVELS
+from ..config import ATTACKING_SHOTS, COURT_WIDTH, NET_Y, SHOT_LABELS, SHOT_TYPES, SINGLES_MARGIN, SKILL_LEVELS
 from ..court import DEFAULT_OPP_BASE, rotate_180, zone_center, zone_index, zone_name
 from ..features.stance import readiness_score
 from ..features.state import SHOT_CATS, add_action, state_frame
@@ -32,6 +32,7 @@ from .advisor import (
     _logit,
     _sigmoid,
 )
+from . import levels as LV
 from .skill import predict_skill
 
 INCOMING_TYPES = ["clear", "drop", "smash", "drive", "lift", "net_shot", "push"]
@@ -40,6 +41,23 @@ INCOMING_TYPES = ["clear", "drop", "smash", "drive", "lift", "net_shot", "push"]
 SUPPORT_SCALE = 60.0
 SHRINK_K = 10.0
 N_EXEC = 5
+# every recommended target lies inside the singles court on the opponent's half with this margin (m):
+# the model never advises aiming at a line (execution noise would put a third of those out)
+TARGET_MARGIN = 0.3
+
+
+def safe_target_mask(xy, margin: float = TARGET_MARGIN):
+    """True where a target is inside the opponent's singles half with `margin` metres to spare."""
+    xy = np.asarray(xy, float).reshape(-1, 2)
+    return ((xy[:, 0] >= SINGLES_MARGIN + margin) & (xy[:, 0] <= COURT_WIDTH - SINGLES_MARGIN - margin)
+            & (xy[:, 1] >= margin) & (xy[:, 1] <= NET_Y - margin))
+
+
+def clamp_target(xy, margin: float = TARGET_MARGIN):
+    """Nearest point of the safe target area (for anything that is drawn as a target)."""
+    x, y = float(xy[0]), float(xy[1])
+    return [float(np.clip(x, SINGLES_MARGIN + margin, COURT_WIDTH - SINGLES_MARGIN - margin)),
+            float(np.clip(y, margin, NET_Y - margin))]
 
 
 def playability(shot: str, z: float, dist_net: float) -> float:
@@ -69,6 +87,20 @@ def playability(shot: str, z: float, dist_net: float) -> float:
     return 1.0
 
 
+LEAVE_P_OUT = 0.8      # "let it go" only when the posterior says OUT this strongly (photo inference)
+
+
+def _descending_on_a(traj, tt, t_now) -> bool:
+    """Is the shuttle already over A's half and coming down (a photo can't see direction otherwise)?"""
+    traj = np.asarray(traj, float)
+    tt = np.asarray(tt, float)
+    if len(traj) < 3:
+        return False
+    i = int(np.clip(np.searchsorted(tt, t_now), 0, len(tt) - 2))
+    j = int(np.clip(np.searchsorted(tt, t_now + 0.12), i + 1, len(tt) - 1))
+    return bool(traj[i, 1] > NET_Y + 0.3 and traj[j, 2] < traj[i, 2])
+
+
 def near_box(px, bbox, grow=0.35) -> bool:
     """Shuttle at the opponent's racket: B is striking right now, so its flight has not started.
     (A single frame cannot tell 'about to hit' from 'just hit'; both mean the full flight is ahead.)"""
@@ -92,6 +124,7 @@ class Planner:
         GX, GY = np.meshgrid(self.gx, self.gy)
         self.cells = np.column_stack([GX.ravel(), GY.ravel()])
         self.cell_zone = zone_index(self.cells[:, 0], self.cells[:, 1], "opponent")
+        self.cell_safe = safe_target_mask(self.cells)
         self.dens = {s: np.array(d["density"][s]).ravel() for s in SHOT_TYPES}
         self._cache: "OrderedDict[str, dict]" = OrderedDict()
         # pro landing densities rotated onto A's half = aim prior for B's incoming shots
@@ -110,8 +143,12 @@ class Planner:
 
     # ------------------------------------------------------------------ candidate grid
     def shot_grid(self, contact, b_xy, prev_shot, ball_round, accuracy, level, stance):
+        """Every playable (shot, target cell) from this contact, scored. `accuracy` is YOUR level and `level`
+        the opponent's: a level name or a continuous value 0 (beginner) .. 3 (professional)."""
+        acc_v = LV.key(LV.level_value(accuracy, LV.DEFAULT_YOU))
+        opp_v = LV.key(LV.level_value(level, 2.0))
         key = hashlib.md5(json.dumps([np.round(contact, 2).tolist(), np.round(b_xy, 2).tolist(), prev_shot,
-                                      ball_round, accuracy, level, bool(stance)]).encode()).hexdigest()
+                                      ball_round, acc_v, opp_v, bool(stance)]).encode()).hexdigest()
         if key in self._cache:
             self._cache.move_to_end(key)
             return self._cache[key]
@@ -120,20 +157,21 @@ class Planner:
         S = state_frame(cx, cy, b_xy[0], b_xy[1], prev_shot, ball_round, base)
         pol = self.adv.policy(S)
         dist_net = cy - NET_Y
-        play = {s: playability(s, cz, dist_net) for s in SHOT_TYPES}
+        # physically playable from this contact, times how playable the stroke is at your level
+        play = {s: playability(s, cz, dist_net) * LV.skill_playability(s, cz, acc_v) for s in SHOT_TYPES}
         # the policy model only sees positions, not the contact height: renormalise it over the
         # strokes that are actually playable from this contact
         pp = np.array([pol[i] * play[s] for i, s in enumerate(SHOT_TYPES)])
         pol = pp / pp.sum() if pp.sum() > 1e-9 else pol
         freq = self.b["landing"]["zone_freq"]
-        sigma = EXECUTION_SIGMA.get(accuracy, 0.38)
+        sigma = LV.interp(EXECUTION_SIGMA, acc_v)
         rng = np.random.default_rng(1)
         rows_shot, rows_cell, pts = [], [], []
         for s in SHOT_TYPES:
             if play[s] < 0.05:
                 continue
             dn = self.dens[s] / self.dens[s].max()
-            valid = np.where((dn > 0.06) & np.isin(self.cell_zone, list(VALID_ZONES[s])))[0]
+            valid = np.where((dn > 0.06) & np.isin(self.cell_zone, list(VALID_ZONES[s])) & self.cell_safe)[0]
             for c in valid:
                 tgt = self.cells[c]
                 noise = rng.normal(0, sigma, (N_EXEC, 2))
@@ -163,25 +201,27 @@ class Planner:
         depth = agg["zone"].to_numpy() // 3
         side = agg["zone"].to_numpy() % 3
         backhand = 2 if (stance or {}).get("racket_side", "left") == "left" else 0
-        bonus += np.where(depth == 2, LEVEL_REAR_BONUS[level], 0)
-        bonus += np.where((depth == 2) & (side == backhand), LEVEL_BACKHAND_BONUS[level], 0)
+        bonus += np.where(depth == 2, LV.interp(LEVEL_REAR_BONUS, opp_v), 0)
+        bonus += np.where((depth == 2) & (side == backhand), LV.interp(LEVEL_BACKHAND_BONUS, opp_v), 0)
+        tx = self.cells[agg["cell"], 0]
+        ty = self.cells[agg["cell"], 1]
+        dist_b = np.hypot(tx - b_xy[0], ty - b_xy[1])
+        # slower opponents (reach physics scaled by level) struggle more with targets far from them
+        bonus += LV.interp(LV.FAR_TARGET_BONUS, opp_v) * np.clip((dist_b - 1.5) / 2.5, 0, 1)
         if stance:
             r = readiness_score(stance)
-            tx = self.cells[agg["cell"], 0]
-            ty = self.cells[agg["cell"], 1]
-            dist_b = np.hypot(tx - b_xy[0], ty - b_xy[1])
             bonus += np.clip(0.3 * (0.55 - r) * np.clip(dist_b / 3, 0, 1), -0.35, 0.35)
         agg["bonus"] = bonus
         agg["p_final"] = _sigmoid(_logit(agg["p_adj"]) + bonus)
         out = {"agg": agg, "policy": {s: float(p) for s, p in zip(SHOT_TYPES, pol)}, "play": play, "value": v0,
-               "S": S}
+               "S": S, "you_level": acc_v, "opp_level": opp_v, "sigma": sigma}
         self._cache[key] = out
         while len(self._cache) > 64:
             self._cache.popitem(last=False)
         return out
 
     # ------------------------------------------------------------------ returns & recovery
-    def reply(self, S, shot, target):
+    def reply(self, S, shot, target, opp_level=None):
         X = add_action(S, np.array([shot], dtype=object), [target[0]], [target[1]])
         r = self.b["returns"]
         Pt = r["type_model"].predict_proba(X[r["type_features"]])[0]
@@ -193,8 +233,11 @@ class Planner:
         top = sorted(((float(joint[i, z]), SHOT_TYPES[i], z) for i in range(len(SHOT_TYPES)) for z in range(9)), reverse=True)[:3]
         zone_marg = joint.sum(0) / max(joint.sum(), 1e-9)
         zxy = r["zone_xy"]
+        nr = float(Pt[classes.index("no_return")])
+        if opp_level is not None:
+            nr = LV.adjust_no_return(nr, LV.level_value(opp_level, 2.0))
         return {
-            "no_return": float(Pt[classes.index("no_return")]),
+            "no_return": nr,
             "type_probs": {c: float(p) for c, p in zip(classes, Pt)},
             "zone_probs": zone_marg.round(4).tolist(),
             "zone_xy": zxy,
@@ -237,7 +280,12 @@ class Planner:
 
     # ------------------------------------------------------------------ main
     def plan(self, a_xy, b_xy, incoming=None, b_stance=None, level_override=None, accuracy="advanced",
-             ball_round=6, target=None, shot=None, cam=None, shuttle_px=None, evidence_note=None) -> dict:
+             ball_round=6, target=None, shot=None, cam=None, shuttle_px=None, evidence_note=None,
+             you_level=None, opp_level=None) -> dict:
+        """`accuracy` / `you_level`: your level; `level_override` / `opp_level`: the opponent's. Levels are a name
+        (beginner .. professional) or a continuous value 0..3 (the UI's sliders); the numbers win over the names.
+        Without an opponent level, the level estimated from their stance (the expected value of the skill
+        model's probabilities) is used."""
         t0 = time.time()
         a_xy = (float(np.clip(a_xy[0], -0.5, 6.6)), float(np.clip(a_xy[1], NET_Y + 0.2, 14.5)))
         b_xy = (float(np.clip(b_xy[0], -0.5, 6.6)), float(np.clip(b_xy[1], -1.0, NET_Y - 0.2)))
@@ -251,7 +299,17 @@ class Planner:
         d_base = float(np.hypot(b_xy[0] - base[0], b_xy[1] - base[1]))
         use_pos = cam is not None and shuttle_px is not None and evidence_note is None
         skill = predict_skill(self.b["skill"], b_stance, resid if use_pos else None, d_base if use_pos else None)
-        level = level_override if level_override in SKILL_LEVELS else skill["level"]
+        est_lv = 2.0 if skill.get("evidence") == "no evidence" else LV.expected_level(skill["probabilities"])
+        skill["expected_level"] = round(est_lv, 3)
+        if opp_level is not None:
+            opp_v, opp_src = LV.level_value(opp_level), "set"
+        elif level_override in SKILL_LEVELS:
+            opp_v, opp_src = LV.level_value(level_override), "set"
+        else:
+            opp_v, opp_src = est_lv, "estimated"
+        you_v = LV.level_value(you_level if you_level is not None else accuracy, LV.DEFAULT_YOU)
+        level = LV.nearest_name(opp_v)
+        accuracy = you_v
 
         # ---- incoming shuttle
         prior = self.b_shot_prior(a_xy, b_xy)
@@ -286,14 +344,15 @@ class Planner:
         inc["label"] = SHOT_LABELS.get(inc["type"], inc["type"])
 
         # ---- reachability (A at pro or chosen level for movement)
-        mover = Mover.for_level("professional" if accuracy == "professional" else accuracy)
+        mover = Mover.for_level(you_v)
         it = intercept(np.asarray(traj), np.asarray(tt), a_xy, t_now, mover)
         land_xy = np.asarray(inc["landing"])
         p_land_in = 1.0 - inc["p_out"] - inc["p_net"]
         landing_in = bool(in_singles(land_xy, "near"))
         if inc["p_net"] > 0.6:
             verdict = {"kind": "net", "headline": "B's shot is going into the net", "detail": "Stay ready - no need to play it."}
-        elif not landing_in and inc["p_out"] > 0.5:
+        elif not landing_in and inc["p_out"] > (0.5 if inc.get("evidence") == "user" else LEAVE_P_OUT) \
+                and (inc.get("evidence") == "user" or _descending_on_a(traj, tt, t_now)):
             verdict = {"kind": "leave", "headline": "Let it go - likely OUT",
                        "detail": f"Predicted landing is outside the singles lines (P(out) {inc['p_out']:.0%})."}
         elif not it["reachable"]:
@@ -312,7 +371,7 @@ class Planner:
             body = a_xy
         contact[1] = max(contact[1], NET_Y + 0.25)
         prev_shot = inc["type"] if inc["type"] in SHOT_TYPES else "unknown"
-        grid = self.shot_grid(tuple(np.round(contact, 2)), b_xy, prev_shot, ball_round, accuracy, level, b_stance)
+        grid = self.shot_grid(tuple(np.round(contact, 2)), b_xy, prev_shot, ball_round, you_v, opp_v, b_stance)
         agg = grid["agg"]
 
         best_by_shot = agg.sort_values("p_final", ascending=False).groupby("shot", sort=False).head(1)
@@ -326,7 +385,7 @@ class Planner:
             chosen = self.whatif_option(grid, contact, target, shot)
 
         S = grid["S"]
-        rep = self.reply(S, chosen["shot"], chosen["target"])
+        rep = self.reply(S, chosen["shot"], chosen["target"], opp_v)
         recov = self.recovery(S, chosen["shot"], chosen["target"], rep)
 
         # heat-map (best over shot types, and per type) on the target grid for live dragging
@@ -354,7 +413,12 @@ class Planner:
             {"step": "Recover", "text": f"move to ({recov['point'][0]:.1f}, {recov['point'][1]:.1f}) m"},
         ]
         return {
-            "a_pos": a_xy, "b_pos": b_xy, "level": level, "skill": {**skill, "level_used": level},
+            "a_pos": a_xy, "b_pos": b_xy, "level": level,
+            "skill": {**skill, "level_used": level, "level_value": round(opp_v, 3), "level_source": opp_src,
+                      "level_label": LV.label(opp_v)},
+            "levels": {"you": round(you_v, 3), "opponent": round(opp_v, 3), "opponent_estimate": round(est_lv, 3),
+                       "opponent_source": opp_src, "you_label": LV.label(you_v), "opponent_label": LV.label(opp_v),
+                       "execution_sigma_m": round(grid["sigma"], 3)},
             "incoming": inc,
             "reach": {**it, "p_reach": p_reach, "body_xy": body, "mover": mover.__dict__, "landing_in": landing_in,
                       "p_landing_in": p_land_in},
@@ -394,14 +458,128 @@ class Planner:
         o["snap_distance_m"] = float(r["d"])
         return o
 
-    def plan_from_vision(self, vision: dict, cam, level_override=None, accuracy="advanced") -> dict:
-        """Plan from the photo pipeline's output (players, shuttle pixel, calibrated camera)."""
+    # ------------------------------------------------------------------ photo: whose turn is it?
+    def shuttle_phase(self, vision: dict, inc: dict | None = None) -> dict:
+        """Classify a photo before advising: 'incoming' (the shuttle is coming to A / on A's side),
+        'opponent' (on B's side, at B's racket or low over B's half: B hasn't played yet) or
+        'unclear' (no shuttle found). A single frame can't see direction, so anything on B's side
+        means "wait for it", never a prediction about a shot B hasn't played."""
+        from ..video.hits import racket_zone_distance
+
+        sh = vision.get("shuttle") or {}
+        px = sh.get("px")
+        B = (vision.get("players") or {}).get("B")
+        if px is None:
+            # no shuttle found: if B's racket arm is up above the shoulder, B is mid-swing (about to play)
+            kp = (B or {}).get("keypoints")
+            if kp and len(kp) >= 11:
+                h = max(1.0, B["bbox"][3] - B["bbox"][1])
+                sh_y = min(k[1] for k in (kp[5], kp[6]) if k[2] > 0.3) if any(k[2] > 0.3 for k in (kp[5], kp[6])) else None
+                up = [k for k in (kp[9], kp[10]) if k[2] > 0.3 and sh_y is not None and k[1] < sh_y - 0.08 * h]
+                if up:
+                    return {"phase": "opponent", "reason": "swinging"}
+            return {"phase": "unclear", "reason": "no_shuttle"}
+        if B is not None:
+            if near_box(px, B["bbox"]):
+                return {"phase": "opponent", "reason": "at_racket"}
+            kp = B.get("keypoints")
+            wrists = [k[:2] for k in (kp[9], kp[10]) if k[2] > 0.2] if kp else []
+            d = min([racket_zone_distance(px, B["bbox"], w) for w in wrists] or [racket_zone_distance(px, B["bbox"], None)])
+            if d <= 0.5:
+                return {"phase": "opponent", "reason": "at_racket"}
+        Hm = vision.get("homography")
+        P = (vision.get("camera") or {}).get("P")
+        if Hm is not None and P is not None:
+            Hm = np.asarray(Hm, float)
+            q = Hm @ np.array([px[0], px[1], 1.0])
+            gy = q[1] / q[2]
+            Pm = np.asarray(P, float)
+            tape = []
+            for x in (0.0, 6.1):
+                v = Pm @ np.array([x, NET_Y, 1.55, 1.0])
+                tape.append((v[0] / v[2], v[1] / v[2]))
+            (u0, v0), (u1, v1) = tape
+            f = np.clip((px[0] - u0) / (u1 - u0 + 1e-9), 0, 1)
+            tape_y = v0 + f * (v1 - v0)
+            # below the tape in the image AND on their half on the floor plane: low over their half -
+            # unless the flight fit puts it over A's half (a high shuttle over A's half can project there)
+            now_y = (inc or {}).get("shuttle_now", [0, NET_Y + 1])[1] if inc and inc.get("evidence") == "shuttle" else None
+            if gy < NET_Y and px[1] > tape_y and (now_y is None or now_y < NET_Y):
+                return {"phase": "opponent", "reason": "low_over_their_half"}
+        if inc is not None and inc.get("evidence") == "shuttle" and inc.get("shuttle_now"):
+            if inc["shuttle_now"][1] < NET_Y - 0.3:
+                return {"phase": "opponent", "reason": "over_their_half"}
+        return {"phase": "incoming", "reason": None}
+
+    def _b_contact_z(self, vision, b_xy):
+        """Height of the shuttle above B, from the camera ray (only meaningful when it is at B)."""
+        px = (vision.get("shuttle") or {}).get("px")
+        P = (vision.get("camera") or {}).get("P")
+        if px is None or P is None:
+            return None
+        Pm = np.asarray(P, float)
+        zs = np.linspace(0.1, 3.4, 67)
+        X = np.column_stack([np.full_like(zs, b_xy[0]), np.full_like(zs, b_xy[1] + 0.4), zs, np.ones_like(zs)])
+        uv = X @ Pm.T
+        uv = uv[:, :2] / uv[:, 2:3]
+        return float(zs[int(np.argmin(np.hypot(uv[:, 0] - px[0], uv[:, 1] - px[1])))])
+
+    def wait_advice(self, a_xy, b_xy, contact_z=None, ball_round: int = 6) -> dict:
+        """B is about to play: B's most likely shots from there (pro policy, renormalised over what is
+        playable from B's contact height when known), where each tends to land on A's half, and where
+        A should be ready (where pros stand when the opponent strikes from that position)."""
+        pri = self.b_shot_prior(a_xy, b_xy)
+        if contact_z is not None:
+            dn = NET_Y - float(b_xy[1])
+            pri = {t: v * max(0.05, playability(t, contact_z, dn)) for t, v in pri.items()}
+        tot = sum(pri.values()) or 1.0
+        pri = {t: v / tot for t, v in pri.items()}
+        shots = []
+        for t, p in sorted(pri.items(), key=lambda kv: -kv[1])[:3]:
+            cells, w = self.aim_density[t]
+            z = zone_index(cells[:, 0], cells[:, 1], "hitter")
+            zs = np.bincount(z, weights=w, minlength=9)
+            zi = int(np.argmax(zs))
+            m = z == zi
+            land = np.average(cells[m], axis=0, weights=w[m])
+            sd = float(np.sqrt(np.average(((cells[m] - land) ** 2).sum(1), weights=w[m])))
+            land = [float(np.clip(land[0], 0.8, 5.3)), float(np.clip(land[1], NET_Y + 0.4, 13.0))]
+            shots.append({"shot": t, "label": SHOT_LABELS[t], "prob": round(float(p), 3), "zone": zi, "zone_name": zone_name(zi),
+                          "landing": [round(land[0], 2), round(land[1], 2)], "spread_m": round(float(np.clip(sd, 0.5, 1.3)), 2)})
+        bx, by = _rot(b_xy)
+        rx, ry = self.adv.expected_opp_position((bx, by), "unknown", ball_round)
+        ready = _rot((rx, ry))
+        ready = [float(np.clip(ready[0], 0.9, 5.2)), float(np.clip(ready[1], NET_Y + 1.5, 12.6))]
+        return {"their_shots": shots, "ready": [round(ready[0], 2), round(ready[1], 2)],
+                "b_contact_z": None if contact_z is None else round(contact_z, 2)}
+
+    def plan_from_vision(self, vision: dict, cam, level_override=None, accuracy="advanced", you_level=None, opp_level=None) -> dict:
+        """Plan from the photo pipeline's output (players, shuttle pixel, calibrated camera).
+        Checks first whose turn it is: only an incoming shuttle gets a shot recommendation."""
         A, B = vision["players"]["A"], vision["players"]["B"]
         px = vision["shuttle"]["px"] if vision.get("shuttle") else None
         at_b = px is not None and near_box(px, B["bbox"])
-        return self.plan(A["court_xy"], B["court_xy"], b_stance=B["stance"], level_override=level_override,
-                         accuracy=accuracy, cam=cam, shuttle_px=None if at_b else px,
+        plan = self.plan(A["court_xy"], B["court_xy"], b_stance=B["stance"], level_override=level_override,
+                         accuracy=accuracy, you_level=you_level, opp_level=opp_level, cam=cam, shuttle_px=None if at_b else px,
                          evidence_note="at_b_racket" if at_b else None)
+        ph = self.shuttle_phase(vision, plan["incoming"])
+        plan["phase"] = ph
+        if ph["phase"] != "incoming":
+            z = self._b_contact_z(vision, plan["b_pos"]) if ph["reason"] == "at_racket" else None
+            w = self.wait_advice(plan["a_pos"], plan["b_pos"], z)
+            plan["wait"] = w
+            top = w["their_shots"][0] if w["their_shots"] else None
+            if ph["phase"] == "opponent":
+                head = "They're about to play. Get ready in the middle and let it come to you."
+            else:
+                head = "We couldn't find the shuttle, so here's where to be ready."
+            plan["verdict"] = {"kind": "wait", "headline": head,
+                               "detail": (f"Most likely from there: {top['label'].lower()} to your {top['zone_name'].replace('-', ' ')} "
+                                          f"({top['prob']:.0%}).") if top else ""}
+        if (vision.get("doubles") or {}).get("detected"):
+            plan["doubles_note"] = ("This looks like doubles. The shot advice is trained on singles, so treat it as a rough guide. "
+                                    "\"You\" is the near-side player closest to the shuttle.")
+        return plan
 
     def whatif(self, plan_state: dict, target, shot=None) -> dict:
         """Fast update for a dragged target: reuses the cached candidate grid."""
@@ -411,6 +589,6 @@ class Planner:
         grid = self.shot_grid(tuple(np.round(contact, 2)), b_xy, plan_state["prev_shot"], plan_state.get("ball_round", 6),
                               plan_state.get("accuracy", "advanced"), plan_state["level"], plan_state.get("b_stance"))
         o = self.whatif_option(grid, contact, target, shot)
-        rep = self.reply(grid["S"], o["shot"], o["target"])
+        rep = self.reply(grid["S"], o["shot"], o["target"], grid["opp_level"])
         rec = self.recovery(grid["S"], o["shot"], o["target"], rep)
         return {"chosen": o, "reply": rep, "recovery": rec, "ms": round(1000 * (time.time() - t0), 1)}

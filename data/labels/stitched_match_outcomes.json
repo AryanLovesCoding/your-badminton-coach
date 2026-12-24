@@ -1,0 +1,365 @@
+{
+ "about": "Hand-checked outcome of the 36 real TrackNetV3 rally clips in the stitched 10-minute test match (scripts/make_test_videos.py broadcast, seed 0). Each clip's last frame was checked by eye with the fitted court lines, the net, the labelled shuttle trajectory and a zoom on where it came down drawn on it. 'winner' uses screen sides (near = nearest the camera); null = can't be told from the footage (the clip ends with the shuttle in the air, or it falls within ~0.35 m of the net). The clips end on the frame the shuttle reaches the floor, so an official's signal is on screen only once (index 29). 'painted_scoreboard_winner' is the RANDOM winner the stitched video's painted scoreboard shows.",
+ "rallies": [
+  {
+   "index": 0,
+   "clip": "raw_data/00008.mp4",
+   "t0": 3.267,
+   "t1": 8.233,
+   "painted_scoreboard_winner": "near",
+   "winner": null,
+   "call": null,
+   "note": "the clip ends with the shuttle still in the air behind the far player"
+  },
+  {
+   "index": 1,
+   "clip": "raw_data2/00007.mp4",
+   "t0": 15.033,
+   "t1": 23.833,
+   "painted_scoreboard_winner": "near",
+   "winner": null,
+   "call": null,
+   "note": "the clip ends with the shuttle still in play"
+  },
+  {
+   "index": 2,
+   "clip": "raw_data/00033.mp4",
+   "t0": 31.3,
+   "t1": 40.6,
+   "painted_scoreboard_winner": "far",
+   "winner": null,
+   "call": null,
+   "note": "falls right at the net: can't tell which side"
+  },
+  {
+   "index": 3,
+   "clip": "raw_data/00031.mp4",
+   "t0": 47.4,
+   "t1": 55.5,
+   "painted_scoreboard_winner": "far",
+   "winner": null,
+   "call": null,
+   "note": "net tumble, can't tell who hit last or where it fell"
+  },
+  {
+   "index": 4,
+   "clip": "raw_data/00003.mp4",
+   "t0": 60.767,
+   "t1": 95.367,
+   "painted_scoreboard_winner": "far",
+   "winner": "far",
+   "call": "in",
+   "note": "lands 0.2 m inside the near baseline; the near player lets it go"
+  },
+  {
+   "index": 5,
+   "clip": "raw_data/00005.mp4",
+   "t0": 100.967,
+   "t1": 135.967,
+   "painted_scoreboard_winner": "near",
+   "winner": "far",
+   "call": "out",
+   "note": "lands beyond the far baseline"
+  },
+  {
+   "index": 6,
+   "clip": "raw_data2/00009.mp4",
+   "t0": 140.867,
+   "t1": 157.567,
+   "painted_scoreboard_winner": "far",
+   "winner": "near",
+   "call": "out",
+   "note": "lands in the near left side alley (out in singles)"
+  },
+  {
+   "index": 7,
+   "clip": "raw_data/00041.mp4",
+   "t0": 163.1,
+   "t1": 177.1,
+   "painted_scoreboard_winner": "far",
+   "winner": null,
+   "call": null,
+   "note": "falls right at the net: can't tell which side"
+  },
+  {
+   "index": 8,
+   "clip": "raw_data/00024.mp4",
+   "t0": 182.9,
+   "t1": 209.733,
+   "painted_scoreboard_winner": "far",
+   "winner": "far",
+   "call": "in",
+   "note": "lands on the near baseline at the left corner (the line is in)"
+  },
+  {
+   "index": 9,
+   "clip": "raw_data2/00012.mp4",
+   "t0": 220.2,
+   "t1": 229.733,
+   "painted_scoreboard_winner": "far",
+   "winner": "far",
+   "call": "out",
+   "note": "lands beyond the far left corner"
+  },
+  {
+   "index": 10,
+   "clip": "raw_data/00002.mp4",
+   "t0": 240.1,
+   "t1": 245.933,
+   "painted_scoreboard_winner": "far",
+   "winner": "near",
+   "call": "in",
+   "note": "lands deep on the far half, about 10 cm inside the left sideline"
+  },
+  {
+   "index": 11,
+   "clip": "raw_data/00001.mp4",
+   "t0": 253.5,
+   "t1": 264.033,
+   "painted_scoreboard_winner": "far",
+   "winner": "near",
+   "call": "in",
+   "note": "lands deep on the far half, right side"
+  },
+  {
+   "index": 12,
+   "clip": "raw_data/00035.mp4",
+   "t0": 274.633,
+   "t1": 289.233,
+   "painted_scoreboard_winner": "near",
+   "winner": "near",
+   "call": "out",
+   "note": "lands beyond the near baseline"
+  },
+  {
+   "index": 13,
+   "clip": "raw_data2/00003.mp4",
+   "t0": 297.1,
+   "t1": 305.967,
+   "painted_scoreboard_winner": "far",
+   "winner": "far",
+   "call": "out",
+   "note": "lands just beyond the far left corner"
+  },
+  {
+   "index": 14,
+   "clip": "raw_data/00034.mp4",
+   "t0": 312.4,
+   "t1": 317.767,
+   "painted_scoreboard_winner": "near",
+   "winner": "far",
+   "call": "out",
+   "note": "lands wide of the far right sideline"
+  },
+  {
+   "index": 15,
+   "clip": "raw_data/00023.mp4",
+   "t0": 324.167,
+   "t1": 329.067,
+   "painted_scoreboard_winner": "far",
+   "winner": "near",
+   "call": "out",
+   "note": "lands beyond the near baseline"
+  },
+  {
+   "index": 16,
+   "clip": "raw_data2/00005.mp4",
+   "t0": 337.8,
+   "t1": 345.367,
+   "painted_scoreboard_winner": "far",
+   "winner": null,
+   "call": null,
+   "note": "falls by the left net post: can't tell which side or in/out"
+  },
+  {
+   "index": 17,
+   "clip": "raw_data/00022.mp4",
+   "t0": 352.867,
+   "t1": 362.7,
+   "painted_scoreboard_winner": "far",
+   "winner": "near",
+   "call": "out",
+   "note": "lands well beyond the near baseline"
+  },
+  {
+   "index": 18,
+   "clip": "raw_data/00010.mp4",
+   "t0": 368.933,
+   "t1": 378.233,
+   "painted_scoreboard_winner": "far",
+   "winner": null,
+   "call": null,
+   "note": "the clip ends with the shuttle still in the air by the near player"
+  },
+  {
+   "index": 19,
+   "clip": "raw_data/00047.mp4",
+   "t0": 386.467,
+   "t1": 395.967,
+   "painted_scoreboard_winner": "near",
+   "winner": "near",
+   "call": "in",
+   "note": "lands on the far half at the service T; the far player is at the back"
+  },
+  {
+   "index": 20,
+   "clip": "raw_data/00032.mp4",
+   "t0": 404.667,
+   "t1": 411.433,
+   "painted_scoreboard_winner": "near",
+   "winner": "far",
+   "call": "out",
+   "note": "lands beyond the far baseline"
+  },
+  {
+   "index": 21,
+   "clip": "raw_data/00040.mp4",
+   "t0": 421.4,
+   "t1": 424.733,
+   "painted_scoreboard_winner": "near",
+   "winner": "far",
+   "call": "out",
+   "note": "lands beyond the far baseline"
+  },
+  {
+   "index": 22,
+   "clip": "raw_data/00017.mp4",
+   "t0": 431.4,
+   "t1": 435.3,
+   "painted_scoreboard_winner": "near",
+   "winner": null,
+   "call": null,
+   "note": "the clip ends with the far player catching the shuttle"
+  },
+  {
+   "index": 23,
+   "clip": "raw_data/00029.mp4",
+   "t0": 442.267,
+   "t1": 447.1,
+   "painted_scoreboard_winner": "far",
+   "winner": "near",
+   "call": "in",
+   "note": "lands deep on the far half"
+  },
+  {
+   "index": 24,
+   "clip": "raw_data/00048.mp4",
+   "t0": 456.833,
+   "t1": 462.3,
+   "painted_scoreboard_winner": "far",
+   "winner": "far",
+   "call": "out",
+   "note": "lands in the far right side alley; the far player watches it"
+  },
+  {
+   "index": 25,
+   "clip": "raw_data/00025.mp4",
+   "t0": 468.3,
+   "t1": 483.233,
+   "painted_scoreboard_winner": "near",
+   "winner": "far",
+   "call": "out",
+   "note": "lands beyond the far baseline"
+  },
+  {
+   "index": 26,
+   "clip": "raw_data/00049.mp4",
+   "t0": 493.6,
+   "t1": 502.7,
+   "painted_scoreboard_winner": "far",
+   "winner": null,
+   "call": null,
+   "note": "the clip ends with the shuttle still in play"
+  },
+  {
+   "index": 27,
+   "clip": "raw_data/00026.mp4",
+   "t0": 511.533,
+   "t1": 518.867,
+   "painted_scoreboard_winner": "far",
+   "winner": "near",
+   "call": "out",
+   "note": "lands beyond the near baseline"
+  },
+  {
+   "index": 28,
+   "clip": "raw_data/00011.mp4",
+   "t0": 526.5,
+   "t1": 532.967,
+   "painted_scoreboard_winner": "near",
+   "winner": "near",
+   "call": "in",
+   "note": "lands deep on the far half by the right sideline; the near player celebrates"
+  },
+  {
+   "index": 29,
+   "clip": "raw_data/00009.mp4",
+   "t0": 539.333,
+   "t1": 546.2,
+   "painted_scoreboard_winner": "far",
+   "winner": "far",
+   "call": "out",
+   "note": "lands just wide of the far right sideline; the line judge signals OUT"
+  },
+  {
+   "index": 30,
+   "clip": "raw_data/00030.mp4",
+   "t0": 554.967,
+   "t1": 568.333,
+   "painted_scoreboard_winner": "far",
+   "winner": "far",
+   "call": "out",
+   "note": "lands wide of the far left sideline"
+  },
+  {
+   "index": 31,
+   "clip": "raw_data/00045.mp4",
+   "t0": 578.367,
+   "t1": 582.8,
+   "painted_scoreboard_winner": "near",
+   "winner": "near",
+   "call": "out",
+   "note": "lands beyond the near baseline"
+  },
+  {
+   "index": 32,
+   "clip": "raw_data/00027.mp4",
+   "t0": 588.567,
+   "t1": 597.0,
+   "painted_scoreboard_winner": "near",
+   "winner": null,
+   "call": null,
+   "note": "falls right at the net: can't tell which side"
+  },
+  {
+   "index": 33,
+   "clip": "raw_data/00050.mp4",
+   "t0": 604.933,
+   "t1": 607.767,
+   "painted_scoreboard_winner": "far",
+   "winner": null,
+   "call": null,
+   "note": "the clip ends with the shuttle still in play"
+  },
+  {
+   "index": 34,
+   "clip": "raw_data2/00006.mp4",
+   "t0": 614.733,
+   "t1": 620.533,
+   "painted_scoreboard_winner": "far",
+   "winner": null,
+   "call": null,
+   "note": "falls right at the net: can't tell which side"
+  },
+  {
+   "index": 35,
+   "clip": "raw_data/00028.mp4",
+   "t0": 628.2,
+   "t1": 634.633,
+   "painted_scoreboard_winner": "far",
+   "winner": null,
+   "call": null,
+   "note": "falls right at the net: can't tell which side"
+  }
+ ]
+}

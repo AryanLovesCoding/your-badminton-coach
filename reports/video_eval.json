@@ -1,0 +1,507 @@
+{
+ "broadcast_match": {
+  "fast": {
+   "video_min": 10.63,
+   "rallies_gt": 36,
+   "rallies_found": 32,
+   "boundary_f1_1s": {
+    "precision": 0.578,
+    "recall": 0.514,
+    "f1": 0.544,
+    "n_pred": 64,
+    "n_gt": 72
+   },
+   "boundary_f1_2s": {
+    "precision": 0.688,
+    "recall": 0.611,
+    "f1": 0.647,
+    "n_pred": 64,
+    "n_gt": 72
+   },
+   "rally_recall_overlap": 0.861,
+   "video_type": "match",
+   "scoreboard_winner_accuracy": 0.444,
+   "scoreboard_winner_n": 27,
+   "scoreboard_row_accuracy": 1.0,
+   "scoreboard_row_n": 27,
+   "winner_sources": {
+    "scoreboard": 27,
+    "physics": 4
+   },
+   "timings": {
+    "scan_s": 26.49,
+    "scan_frames": 1275,
+    "track_s": 160.29,
+    "track_frames": 3567,
+    "vision_total_s": 187.32,
+    "coach_s": 18.9
+   },
+   "wall_s": 209.4,
+   "x_realtime": 3.04,
+   "extrapolated_60min_s": 1182.0,
+   "scan_fps": 48.1,
+   "track_fps": 22.3,
+   "preset": "fast",
+   "cpu_count": 2
+  }
+ },
+ "generated": "2026-12-23 07:23",
+ "synthetic": {
+  "synthetic_phone_match": {
+   "rallies_gt": 8,
+   "rallies_found": 8,
+   "boundary_f1_1s": {
+    "precision": 0.938,
+    "recall": 0.938,
+    "f1": 0.938,
+    "n_pred": 16,
+    "n_gt": 16
+   },
+   "boundary_f1_2s": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "n_pred": 16,
+    "n_gt": 16
+   },
+   "video_type": "match",
+   "mode": "singles",
+   "hits_3_frames": {
+    "precision": 0.463,
+    "recall": 0.38,
+    "f1": 0.418,
+    "n_pred": 41,
+    "n_gt": 50
+   },
+   "hits_6_frames": {
+    "precision": 0.634,
+    "recall": 0.52,
+    "f1": 0.571,
+    "n_pred": 41,
+    "n_gt": 50
+   },
+   "hitter_side_accuracy": 0.684,
+   "stroke_accuracy": 0.316,
+   "stroke_n": 19,
+   "stroke_confusions": {
+    "push->lift": 3,
+    "drive->lift": 3,
+    "lift->lift": 3,
+    "drive->drive": 2,
+    "drop->drive": 2,
+    "net_shot->lift": 1,
+    "push->drive": 1,
+    "net_shot->drive": 1,
+    "clear->drop": 1,
+    "lift->drive": 1,
+    "drop->drop": 1
+   },
+   "winner_accuracy_called": 0.5,
+   "winner_called": 8,
+   "winner_unclear": 0,
+   "seconds": 3.4,
+   "video_s": 87.133
+  },
+  "synthetic_broadcast_match": {
+   "rallies_gt": 6,
+   "rallies_found": 6,
+   "boundary_f1_1s": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "n_pred": 12,
+    "n_gt": 12
+   },
+   "boundary_f1_2s": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "n_pred": 12,
+    "n_gt": 12
+   },
+   "video_type": "match",
+   "mode": "singles",
+   "hits_3_frames": {
+    "precision": 0.306,
+    "recall": 0.324,
+    "f1": 0.314,
+    "n_pred": 36,
+    "n_gt": 34
+   },
+   "hits_6_frames": {
+    "precision": 0.556,
+    "recall": 0.588,
+    "f1": 0.571,
+    "n_pred": 36,
+    "n_gt": 34
+   },
+   "hitter_side_accuracy": 0.455,
+   "stroke_accuracy": 0.1,
+   "stroke_n": 10,
+   "stroke_confusions": {
+    "lift->drop": 2,
+    "net_shot->push": 2,
+    "smash->drop": 1,
+    "lift->clear": 1,
+    "drive->lift": 1,
+    "push->lift": 1,
+    "net_shot->net_shot": 1,
+    "lift->push": 1
+   },
+   "winner_accuracy_called": 0.333,
+   "winner_called": 6,
+   "winner_unclear": 0,
+   "seconds": 2.8,
+   "video_s": 68.9
+  },
+  "synthetic_doubles": {
+   "rallies_gt": 4,
+   "rallies_found": 4,
+   "boundary_f1_1s": {
+    "precision": 0.875,
+    "recall": 0.875,
+    "f1": 0.875,
+    "n_pred": 8,
+    "n_gt": 8
+   },
+   "boundary_f1_2s": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "n_pred": 8,
+    "n_gt": 8
+   },
+   "video_type": "match",
+   "mode": "doubles",
+   "hits_3_frames": {
+    "precision": 0.421,
+    "recall": 0.381,
+    "f1": 0.4,
+    "n_pred": 19,
+    "n_gt": 21
+   },
+   "hits_6_frames": {
+    "precision": 0.684,
+    "recall": 0.619,
+    "f1": 0.65,
+    "n_pred": 19,
+    "n_gt": 21
+   },
+   "hitter_side_accuracy": 0.625,
+   "stroke_accuracy": null,
+   "stroke_n": 0,
+   "stroke_confusions": {},
+   "winner_accuracy_called": 0.75,
+   "winner_called": 4,
+   "winner_unclear": 0,
+   "seconds": 0.2,
+   "video_s": 47.767
+  }
+ },
+ "hits_real": {
+  "tolerance_3_frames": {
+   "precision": 0.573,
+   "recall": 0.511,
+   "f1": 0.54,
+   "n_pred": 124,
+   "n_gt": 139
+  },
+  "tolerance_6_frames": {
+   "precision": 0.742,
+   "recall": 0.662,
+   "f1": 0.7,
+   "n_pred": 124,
+   "n_gt": 139
+  },
+  "per_clip": [
+   {
+    "clip": "00001.mp4",
+    "gt": 54,
+    "pred": 42,
+    "matched_3f": 22,
+    "matched_6f": 33
+   },
+   {
+    "clip": "00003.mp4",
+    "gt": 10,
+    "pred": 9,
+    "matched_3f": 7,
+    "matched_6f": 8
+   },
+   {
+    "clip": "00004.mp4",
+    "gt": 10,
+    "pred": 8,
+    "matched_3f": 3,
+    "matched_6f": 6
+   },
+   {
+    "clip": "00005.mp4",
+    "gt": 8,
+    "pred": 7,
+    "matched_3f": 4,
+    "matched_6f": 5
+   },
+   {
+    "clip": "00006.mp4",
+    "gt": 7,
+    "pred": 4,
+    "matched_3f": 3,
+    "matched_6f": 3
+   },
+   {
+    "clip": "00007.mp4",
+    "gt": 16,
+    "pred": 12,
+    "matched_3f": 10,
+    "matched_6f": 11
+   },
+   {
+    "clip": "00009.mp4",
+    "gt": 15,
+    "pred": 19,
+    "matched_3f": 15,
+    "matched_6f": 15
+   },
+   {
+    "clip": "00011.mp4",
+    "gt": 9,
+    "pred": 8,
+    "matched_3f": 2,
+    "matched_6f": 2
+   },
+   {
+    "clip": "00012.mp4",
+    "gt": 10,
+    "pred": 15,
+    "matched_3f": 5,
+    "matched_6f": 9
+   },
+   {
+    "clip": "00013.mp4",
+    "gt": 0,
+    "pred": 0,
+    "matched_3f": 0,
+    "matched_6f": 0
+   }
+  ],
+  "label_corners_dropped": 24,
+  "gt": "semi-automatic: sharp corners of the hand-labelled TrackNetV3 shuttle trajectory that occur at a YOLO-detected player's racket zone (corners at the apex of high shots are dropped)"
+ },
+ "long_match": {
+  "fast": {
+   "video_min": 60.0,
+   "rallies_gt": 201,
+   "rallies_found": 177,
+   "boundary_f1_1s": {
+    "precision": 0.432,
+    "recall": 0.381,
+    "f1": 0.405,
+    "n_pred": 354,
+    "n_gt": 402
+   },
+   "boundary_f1_2s": {
+    "precision": 0.605,
+    "recall": 0.532,
+    "f1": 0.566,
+    "n_pred": 354,
+    "n_gt": 402
+   },
+   "rally_recall_overlap": 0.816,
+   "video_type": "match",
+   "scoreboard_winner_accuracy": 0.39,
+   "scoreboard_winner_n": 118,
+   "scoreboard_row_accuracy": null,
+   "scoreboard_row_n": 0,
+   "winner_sources": {
+    "scoreboard": 118,
+    "physics": 46
+   },
+   "timings": {
+    "scan_s": 102.3,
+    "scan_frames": 7200,
+    "track_s": 876.94,
+    "track_frames": 23472,
+    "vision_total_s": 979.7,
+    "coach_s": 54.12
+   },
+   "wall_s": 1037.0,
+   "x_realtime": 3.47,
+   "extrapolated_60min_s": 1037.0,
+   "scan_fps": 70.4,
+   "track_fps": 26.8,
+   "preset": "fast",
+   "cpu_count": 2
+  }
+ },
+ "shuttle_tracking": {
+  "8fps": {
+   "recall": 0.61,
+   "precision": 0.836,
+   "ms_per_frame": 12.1,
+   "frames": 979,
+   "tolerance_px": 10
+  },
+  "10fps": {
+   "recall": 0.601,
+   "precision": 0.852,
+   "ms_per_frame": 11.9,
+   "frames": 1229,
+   "tolerance_px": 10
+  },
+  "15fps": {
+   "recall": 0.611,
+   "precision": 0.856,
+   "ms_per_frame": 12.5,
+   "frames": 1851,
+   "tolerance_px": 10
+  }
+ },
+ "synthetic_detailed": {
+  "synthetic_phone_match": {
+   "rallies_gt": 8,
+   "rallies_found": 8,
+   "boundary_f1_1s": {
+    "precision": 0.938,
+    "recall": 0.938,
+    "f1": 0.938,
+    "n_pred": 16,
+    "n_gt": 16
+   },
+   "boundary_f1_2s": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "n_pred": 16,
+    "n_gt": 16
+   },
+   "video_type": "match",
+   "mode": "singles",
+   "hits_3_frames": {
+    "precision": 0.538,
+    "recall": 0.42,
+    "f1": 0.472,
+    "n_pred": 39,
+    "n_gt": 50
+   },
+   "hits_6_frames": {
+    "precision": 0.667,
+    "recall": 0.52,
+    "f1": 0.584,
+    "n_pred": 39,
+    "n_gt": 50
+   },
+   "hitter_side_accuracy": 0.714,
+   "stroke_accuracy": 0.2,
+   "stroke_n": 20,
+   "stroke_confusions": {
+    "drive->lift": 6,
+    "lift->lift": 4,
+    "clear->smash": 2,
+    "push->lift": 2,
+    "drop->drive": 2,
+    "net_shot->push": 1,
+    "push->drive": 1,
+    "net_shot->drive": 1,
+    "clear->drop": 1
+   },
+   "winner_accuracy_called": 0.625,
+   "winner_called": 8,
+   "winner_unclear": 0,
+   "seconds": 41.3,
+   "video_s": 87.133
+  },
+  "synthetic_broadcast_match": {
+   "rallies_gt": 6,
+   "rallies_found": 5,
+   "boundary_f1_1s": {
+    "precision": 1.0,
+    "recall": 0.833,
+    "f1": 0.909,
+    "n_pred": 10,
+    "n_gt": 12
+   },
+   "boundary_f1_2s": {
+    "precision": 1.0,
+    "recall": 0.833,
+    "f1": 0.909,
+    "n_pred": 10,
+    "n_gt": 12
+   },
+   "video_type": "match",
+   "mode": "singles",
+   "hits_3_frames": {
+    "precision": 0.333,
+    "recall": 0.379,
+    "f1": 0.355,
+    "n_pred": 33,
+    "n_gt": 29
+   },
+   "hits_6_frames": {
+    "precision": 0.545,
+    "recall": 0.621,
+    "f1": 0.581,
+    "n_pred": 33,
+    "n_gt": 29
+   },
+   "hitter_side_accuracy": 0.636,
+   "stroke_accuracy": 0.4,
+   "stroke_n": 10,
+   "stroke_confusions": {
+    "net_shot->net_shot": 4,
+    "lift->drop": 3,
+    "smash->drive": 1,
+    "lift->smash": 1,
+    "lift->push": 1
+   },
+   "winner_accuracy_called": 0.4,
+   "winner_called": 5,
+   "winner_unclear": 0,
+   "seconds": 29.0,
+   "video_s": 68.9
+  },
+  "synthetic_doubles": {
+   "rallies_gt": 4,
+   "rallies_found": 5,
+   "boundary_f1_1s": {
+    "precision": 0.6,
+    "recall": 0.75,
+    "f1": 0.667,
+    "n_pred": 10,
+    "n_gt": 8
+   },
+   "boundary_f1_2s": {
+    "precision": 0.7,
+    "recall": 0.875,
+    "f1": 0.778,
+    "n_pred": 10,
+    "n_gt": 8
+   },
+   "video_type": "match",
+   "mode": "doubles",
+   "hits_3_frames": {
+    "precision": 0.357,
+    "recall": 0.476,
+    "f1": 0.408,
+    "n_pred": 28,
+    "n_gt": 21
+   },
+   "hits_6_frames": {
+    "precision": 0.5,
+    "recall": 0.667,
+    "f1": 0.571,
+    "n_pred": 28,
+    "n_gt": 21
+   },
+   "hitter_side_accuracy": 0.4,
+   "stroke_accuracy": null,
+   "stroke_n": 0,
+   "stroke_confusions": {},
+   "winner_accuracy_called": 0.25,
+   "winner_called": 4,
+   "winner_unclear": 0,
+   "seconds": 24.6,
+   "video_s": 47.767
+  }
+ }
+}

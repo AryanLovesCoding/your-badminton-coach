@@ -30,8 +30,13 @@ class Mover:
     z_max: float = 3.2
 
     @classmethod
-    def for_level(cls, level: str = "professional") -> "Mover":
-        s = LEVEL_SCALE.get(level, 1.0)
+    def for_level(cls, level="professional") -> "Mover":
+        """A named level or a continuous one (0 = beginner .. 3 = professional, interpolated)."""
+        if isinstance(level, str):
+            s = LEVEL_SCALE.get(level, 1.0)
+        else:
+            v = float(np.clip(level, 0.0, 3.0))
+            s = float(np.interp(v, [0, 1, 2, 3], [LEVEL_SCALE[k] for k in ("beginner", "intermediate", "advanced", "professional")]))
         return cls(reaction=0.25 / s, accel=6.0 * s, vmax=4.2 * s, reach=1.5 - 0.2 * (1 - s), z_max=2.6 + 0.6 * s)
 
 

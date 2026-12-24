@@ -97,10 +97,12 @@ class ShuttleDetector:
         self.method = "shuttlenet" if self.net is not None else "classical"
 
     # -------------------------------------------------------------- learned
-    def heatmap(self, img: np.ndarray) -> np.ndarray:
+    def heatmap(self, img: np.ndarray, zoom: float = 1.0) -> np.ndarray:
         h, w = img.shape[:2]
-        # the network was trained on 1280x720 frames; resize anything else to ~that scale
+        # the network was trained on 1280x720 broadcast frames; resize anything else to ~that scale, and
+        # by `zoom` < 1 when the court is much bigger in the frame than in a broadcast (a closer camera)
         scale = 1280.0 / w if abs(w - 1280) > 64 else 1.0
+        scale *= zoom
         im = cv2.resize(img, None, fx=scale, fy=scale, interpolation=cv2.INTER_AREA) if scale != 1.0 else img
         H, W = im.shape[:2]
         ph, pw = (-H) % 8, (-W) % 8
@@ -115,7 +117,7 @@ class ShuttleDetector:
                thresh: float = 0.5) -> ShuttleDetection:
         if self.net is None:
             return classical_detect(img, court_poly, people_boxes)
-        prob, scale = self.heatmap(img)
+        prob, scale = self.heatmap(img, court_zoom(court_poly, img.shape[1]))
         cands = []
         p = prob.copy()
         for _ in range(5):
@@ -145,6 +147,19 @@ class ShuttleDetector:
         return ShuttleDetection(None, float(cands[0][2]) if cands else 0.0, "shuttlenet", cands)
 
 
+BROADCAST_PPM = 105.0   # court px per metre (mean of the baselines, at 1280 px): real training frames span 80-102
+
+
+def court_zoom(court_poly, width: int) -> float:
+    """Scale factor (<= 1) that brings a close-up court to the broadcast scale the network knows."""
+    if court_poly is None:
+        return 1.0
+    c = np.asarray(court_poly, float).reshape(4, 2)
+    k = (1280.0 / width) if abs(width - 1280) > 64 else 1.0
+    ppm = 0.5 * (np.hypot(*(c[1] - c[0])) + np.hypot(*(c[2] - c[3]))) / 6.1 * k   # mean of far and near baselines
+    return float(np.clip(BROADCAST_PPM / max(ppm, 1e-6), 0.45, 1.0))
+
+
 def _filter_candidates(cands, shape, court_poly):
     """Keep candidates in a plausible region: above/around the court, not in the scoreboard strip."""
     if court_poly is None:
@@ -153,11 +168,42 @@ def _filter_candidates(cands, shape, court_poly):
     x0, x1 = poly[:, 0].min(), poly[:, 0].max()
     top = poly[:, 1].min()
     span = poly[:, 1].max() - top
+    posts = _net_post_boxes(poly)
     out = []
     for x, y, s in cands:
         # shuttle can be high above the far baseline (clears) but not far outside the court laterally
-        if x0 - 0.25 * (x1 - x0) <= x <= x1 + 0.25 * (x1 - x0) and top - 1.3 * span <= y <= poly[:, 1].max() + 0.05 * span:
-            out.append((x, y, s))
+        if not (x0 - 0.25 * (x1 - x0) <= x <= x1 + 0.25 * (x1 - x0) and top - 1.3 * span <= y <= poly[:, 1].max() + 0.05 * span):
+            continue
+        # the net posts and their (often white or shiny) bases look like a shuttle to a single-frame detector
+        if any(bx0 <= x <= bx1 and by0 <= y <= by1 for bx0, by0, bx1, by1 in posts):
+            continue
+        out.append((x, y, s))
+    return out
+
+
+def _net_post_boxes(poly):
+    """Image boxes around the two net posts (court corners in COURT_CORNERS_M order): from just below the
+    post's foot up to about the tape, and from 0.3 m inside the doubles line to 0.7 m outside it."""
+    import cv2 as _cv2
+
+    from ..config import COURT_LENGTH, COURT_WIDTH, NET_Y
+
+    src = np.array([[0, 0], [COURT_WIDTH, 0], [COURT_WIDTH, COURT_LENGTH], [0, COURT_LENGTH]], np.float32)
+    H, _ = _cv2.findHomography(src, np.asarray(poly, np.float32))
+    if H is None:
+        return []
+
+    def img(x, y):
+        q = H @ np.array([x, y, 1.0])
+        return q[:2] / q[2]
+
+    out = []
+    for xin, xout in ((0.3, -0.7), (COURT_WIDTH - 0.3, COURT_WIDTH + 0.7)):
+        a, b = img(xin, NET_Y), img(xout, NET_Y)
+        ppm = float(np.hypot(*(img(COURT_WIDTH, NET_Y) - img(0.0, NET_Y)))) / COURT_WIDTH   # px per metre at the net
+        bx0, bx1 = min(a[0], b[0]), max(a[0], b[0])
+        base_y = max(a[1], b[1])
+        out.append((bx0, base_y - 1.7 * ppm, bx1, base_y + 0.3 * ppm))
     return out
 
 

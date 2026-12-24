@@ -2,31 +2,31 @@
   "summary": {
     "real_frames": 56,
     "accepted_as_rally": 56,
-    "shuttle_found": 40,
-    "shuttle_within_10px": 39,
-    "shuttle_within_25px": 39,
+    "shuttle_found": 39,
+    "shuttle_within_10px": 38,
+    "shuttle_within_25px": 38,
     "verdicts": {
-      "Hit": 41,
-      "Let it go": 2,
-      "You can't reach": 13,
+      "Hit": 8,
+      "Let it go": 0,
+      "You can't reach": 2,
       "B's shot": 0
     },
     "recommended_shot_counts": {
-      "clear": 7,
-      "lift": 29,
+      "drive": 2,
+      "lift": 31,
       "net_shot": 1,
-      "push": 5,
-      "smash": 14
+      "push": 3,
+      "smash": 19
     },
-    "median_seconds": 2.125,
-    "negatives": 23,
-    "negatives_rejected": 23
+    "median_seconds": 2.87,
+    "negatives": 15,
+    "negatives_rejected": 15
   },
   "frames": [
     {
       "frame": "test_00001_f0888.jpg",
       "accepted": true,
-      "court_fit": 0.995,
+      "court_fit": 0.993,
       "players": {
         "near": 1,
         "far": 1,
@@ -34,11 +34,11 @@
       },
       "shuttle_err_px": 1.7117242768623564,
       "shuttle_method": "shuttlenet",
-      "verdict": "Hit a smash to the mid right - 74% win chance",
+      "verdict": "They're about to play. Get ready in the middle and let it come to you.",
       "incoming": "lift",
       "evidence": "shuttle",
-      "recommended": "smash",
-      "seconds": 2.96
+      "recommended": "lift",
+      "seconds": 5.84
     },
     {
       "frame": "test_00001_f0976.jpg",
@@ -51,11 +51,11 @@
       },
       "shuttle_err_px": 0.8944271909999667,
       "shuttle_method": "shuttlenet",
-      "verdict": "Hit a smash to the mid left - 66% win chance",
+      "verdict": "They're about to play. Get ready in the middle and let it come to you.",
       "incoming": "clear",
       "evidence": "shuttle",
       "recommended": "smash",
-      "seconds": 2.45
+      "seconds": 3.09
     },
     {
       "frame": "test_00003_f0057.jpg",
@@ -68,11 +68,11 @@
       },
       "shuttle_err_px": 2.1840329667841836,
       "shuttle_method": "shuttlenet",
-      "verdict": "Hit a clear to the rear left - 66% win chance",
+      "verdict": "They're about to play. Get ready in the middle and let it come to you.",
       "incoming": "lift",
       "evidence": "at_b_racket",
-      "recommended": "clear",
-      "seconds": 1.72
+      "recommended": "smash",
+      "seconds": 2.43
     },
     {
       "frame": "test_00003_f0130.jpg",
@@ -85,11 +85,11 @@
       },
       "shuttle_err_px": 1.204159457879161,
       "shuttle_method": "shuttlenet",
-      "verdict": "You can't reach this cleanly - dive / defend",
+      "verdict": "They're about to play. Get ready in the middle and let it come to you.",
       "incoming": "smash",
       "evidence": "shuttle",
       "recommended": "lift",
-      "seconds": 2.14
+      "seconds": 2.05
     },
     {
       "frame": "test_00004_f0083.jpg",
@@ -102,11 +102,11 @@
       },
       "shuttle_err_px": 2.0248456731316335,
       "shuttle_method": "shuttlenet",
-      "verdict": "Hit a lift / lob to the rear left - 61% win chance",
+      "verdict": "They're about to play. Get ready in the middle and let it come to you.",
       "incoming": "smash",
       "evidence": "at_b_racket",
       "recommended": "lift",
-      "seconds": 2.52
+      "seconds": 3.1
     },
     {
       "frame": "test_00004_f0165.jpg",
@@ -119,16 +119,16 @@
       },
       "shuttle_err_px": 2.8178005607211056,
       "shuttle_method": "shuttlenet",
-      "verdict": "Hit a lift / lob to the rear left - 60% win chance",
+      "verdict": "They're about to play. Get ready in the middle and let it come to you.",
       "incoming": "smash",
       "evidence": "at_b_racket",
       "recommended": "lift",
-      "seconds": 2.72
+      "seconds": 3.07
     },
     {
       "frame": "test_00005_f0073.jpg",
       "accepted": true,
-      "court_fit": 0.77,
+      "court_fit": 0.763,
       "players": {
         "near": 1,
         "far": 1,
@@ -136,16 +136,16 @@
       },
       "shuttle_err_px": null,
       "shuttle_method": "shuttlenet",
-      "verdict": "Hit a clear to the rear left - 67% win chance",
+      "verdict": "We couldn't find the shuttle, so here's where to be ready.",
       "incoming": "lift",
       "evidence": "prior",
-      "recommended": "clear",
-      "seconds": 2.61
+      "recommended": "smash",
+      "seconds": 2.87
     },
     {
       "frame": "test_00005_f0077.jpg",
       "accepted": true,
-      "court_fit": 0.77,
+      "court_fit": 0.768,
       "players": {
         "near": 1,
         "far": 1,
@@ -153,16 +153,16 @@
       },
       "shuttle_err_px": null,
       "shuttle_method": "shuttlenet",
-      "verdict": "Hit a clear to the rear left - 61% win chance",
+      "verdict": "We couldn't find the shuttle, so here's where to be ready.",
       "incoming": "lift",
       "evidence": "prior",
-      "recommended": "clear",
-      "seconds": 2.58
+      "recommended": "smash",
+      "seconds": 2.53
     },
     {
       "frame": "test_00006_f0080.jpg",
       "accepted": true,
-      "court_fit": 0.995,
+      "court_fit": 0.993,
       "players": {
         "near": 1,
         "far": 1,
@@ -171,15 +171,15 @@
       "shuttle_err_px": 1.3453624047073558,
       "shuttle_method": "shuttlenet",
       "verdict": "You can't reach this cleanly - dive / defend",
-      "incoming": "smash",
+      "incoming": "drive",
       "evidence": "shuttle",
       "recommended": "lift",
-      "seconds": 1.97
+      "seconds": 2.16
     },
     {
       "frame": "test_00006_f0141.jpg",
       "accepted": true,
-      "court_fit": 0.991,
+      "court_fit": 0.99,
       "players": {
         "near": 1,
         "far": 1,
@@ -187,11 +187,11 @@
       },
       "shuttle_err_px": 3.4655446902326754,
       "shuttle_method": "shuttlenet",
-      "verdict": "Hit a lift / lob to the rear left - 74% win chance",
+      "verdict": "They're about to play. Get ready in the middle and let it come to you.",
       "incoming": "push",
       "evidence": "shuttle",
       "recommended": "lift",
-      "seconds": 1.92
+      "seconds": 2.18
     },
     {
       "frame": "test_00007_f0199.jpg",
@@ -204,16 +204,16 @@
       },
       "shuttle_err_px": 1.6401219466856365,
       "shuttle_method": "shuttlenet",
-      "verdict": "You can't reach this cleanly - dive / defend",
+      "verdict": "They're about to play. Get ready in the middle and let it come to you.",
       "incoming": "lift",
       "evidence": "shuttle",
       "recommended": "lift",
-      "seconds": 2.82
+      "seconds": 3.51
     },
     {
       "frame": "test_00007_f0207.jpg",
       "accepted": true,
-      "court_fit": 0.998,
+      "court_fit": 0.999,
       "players": {
         "near": 1,
         "far": 1,
@@ -221,16 +221,16 @@
       },
       "shuttle_err_px": null,
       "shuttle_method": "shuttlenet",
-      "verdict": "Hit a smash to the mid right - 58% win chance",
+      "verdict": "We couldn't find the shuttle, so here's where to be ready.",
       "incoming": "lift",
       "evidence": "prior",
       "recommended": "smash",
-      "seconds": 2.7
+      "seconds": 3.33
     },
     {
       "frame": "test_00009_f0226.jpg",
       "accepted": true,
-      "court_fit": 1.0,
+      "court_fit": 0.999,
       "players": {
         "near": 1,
         "far": 1,
@@ -238,11 +238,11 @@
       },
       "shuttle_err_px": 2.1840329667841756,
       "shuttle_method": "shuttlenet",
-      "verdict": "Hit a smash to the mid right - 60% win chance",
+      "verdict": "Hit a smash to the mid left - 65% win chance",
       "incoming": "clear",
       "evidence": "shuttle",
       "recommended": "smash",
-      "seconds": 2.58
+      "seconds": 3.18
     },
     {
       "frame": "test_00009_f0345.jpg",
@@ -255,11 +255,11 @@
       },
       "shuttle_err_px": 0.8544003745317478,
       "shuttle_method": "shuttlenet",
-      "verdict": "Hit a lift / lob to the rear left - 65% win chance",
+      "verdict": "Hit a lift / lob to the rear right - 60% win chance",
       "incoming": "smash",
       "evidence": "shuttle",
       "recommended": "lift",
-      "seconds": 2.57
+      "seconds": 2.44
     },
     {
       "frame": "test_00011_f0069.jpg",
@@ -272,11 +272,11 @@
       },
       "shuttle_err_px": null,
       "shuttle_method": "shuttlenet",
-      "verdict": "Hit a smash to the mid right - 63% win chance",
+      "verdict": "We couldn't find the shuttle, so here's where to be ready.",
       "incoming": "lift",
       "evidence": "prior",
       "recommended": "smash",
-      "seconds": 2.29
+      "seconds": 2.71
     },
     {
       "frame": "test_00011_f0193.jpg",
@@ -289,11 +289,11 @@
       },
       "shuttle_err_px": 2.024845673131687,
       "shuttle_method": "shuttlenet",
-      "verdict": "Hit a smash to the mid right - 71% win chance",
-      "incoming": "lift",
+      "verdict": "They're about to play. Get ready in the middle and let it come to you.",
+      "incoming": "smash",
       "evidence": "shuttle",
-      "recommended": "smash",
-      "seconds": 2.52
+      "recommended": "lift",
+      "seconds": 3.22
     },
     {
       "frame": "test_00012_f0069.jpg",
@@ -306,16 +306,16 @@
       },
       "shuttle_err_px": 1.334166406412647,
       "shuttle_method": "shuttlenet",
-      "verdict": "Hit a clear to the rear right - 49% win chance",
-      "incoming": "lift",
+      "verdict": "Hit a lift / lob to the rear right - 58% win chance",
+      "incoming": "drive",
       "evidence": "shuttle",
-      "recommended": "clear",
-      "seconds": 1.95
+      "recommended": "lift",
+      "seconds": 2.51
     },
     {
       "frame": "test_00012_f0196.jpg",
       "accepted": true,
-      "court_fit": 0.995,
+      "court_fit": 0.996,
       "players": {
         "near": 1,
         "far": 1,
@@ -323,11 +323,11 @@
       },
       "shuttle_err_px": null,
       "shuttle_method": "shuttlenet",
-      "verdict": "Hit a smash to the mid right - 68% win chance",
+      "verdict": "We couldn't find the shuttle, so here's where to be ready.",
       "incoming": "lift",
       "evidence": "prior",
       "recommended": "smash",
-      "seconds": 1.68
+      "seconds": 2.38
     },
     {
       "frame": "test_00013_f0043.jpg",
@@ -340,16 +340,16 @@
       },
       "shuttle_err_px": 2.531797780234438,
       "shuttle_method": "shuttlenet",
-      "verdict": "You can't reach this cleanly - dive / defend",
+      "verdict": "They're about to play. Get ready in the middle and let it come to you.",
       "incoming": "smash",
       "evidence": "shuttle",
       "recommended": "lift",
-      "seconds": 1.82
+      "seconds": 2.67
     },
     {
       "frame": "test_00013_f0044.jpg",
       "accepted": true,
-      "court_fit": 0.99,
+      "court_fit": 0.989,
       "players": {
         "near": 1,
         "far": 1,
@@ -357,16 +357,16 @@
       },
       "shuttle_err_px": 1.0,
       "shuttle_method": "shuttlenet",
-      "verdict": "You can't reach this cleanly - dive / defend",
-      "incoming": "drive",
+      "verdict": "They're about to play. Get ready in the middle and let it come to you.",
+      "incoming": "smash",
       "evidence": "shuttle",
       "recommended": "lift",
-      "seconds": 1.84
+      "seconds": 2.29
     },
     {
       "frame": "train_00001_f0134.jpg",
       "accepted": true,
-      "court_fit": 0.766,
+      "court_fit": 0.776,
       "players": {
         "near": 1,
         "far": 1,
@@ -374,16 +374,16 @@
       },
       "shuttle_err_px": 1.0630145812734606,
       "shuttle_method": "shuttlenet",
-      "verdict": "Hit a lift / lob to the rear right - 67% win chance",
-      "incoming": "drop",
+      "verdict": "They're about to play. Get ready in the middle and let it come to you.",
+      "incoming": "smash",
       "evidence": "shuttle",
       "recommended": "lift",
-      "seconds": 2.11
+      "seconds": 2.77
     },
     {
       "frame": "train_00002_f0139.jpg",
       "accepted": true,
-      "court_fit": 0.996,
+      "court_fit": 0.995,
       "players": {
         "near": 1,
         "far": 1,
@@ -391,16 +391,16 @@
       },
       "shuttle_err_px": 2.3021728866442555,
       "shuttle_method": "shuttlenet",
-      "verdict": "Hit a push to the rear left - 59% win chance",
-      "incoming": "drop",
+      "verdict": "They're about to play. Get ready in the middle and let it come to you.",
+      "incoming": "drive",
       "evidence": "shuttle",
       "recommended": "push",
-      "seconds": 1.78
+      "seconds": 2.51
     },
     {
       "frame": "train_00003_f0510.jpg",
       "accepted": true,
-      "court_fit": 0.998,
+      "court_fit": 0.995,
       "players": {
         "near": 1,
         "far": 1,
@@ -408,16 +408,16 @@
       },
       "shuttle_err_px": 2.416609194718904,
       "shuttle_method": "shuttlenet",
-      "verdict": "Hit a lift / lob to the rear right - 61% win chance",
-      "incoming": "push",
+      "verdict": "They're about to play. Get ready in the middle and let it come to you.",
+      "incoming": "lift",
       "evidence": "at_b_racket",
-      "recommended": "lift",
-      "seconds": 1.98
+      "recommended": "smash",
+      "seconds": 2.28
     },
     {
       "frame": "train_00004_f0530.jpg",
       "accepted": true,
-      "court_fit": 1.0,
+      "court_fit": 0.996,
       "players": {
         "near": 1,
         "far": 1,
@@ -425,11 +425,11 @@
       },
       "shuttle_err_px": 2.2203603311174342,
       "shuttle_method": "shuttlenet",
-      "verdict": "Hit a clear to the rear left - 57% win chance",
+      "verdict": "Hit a smash to the mid left - 67% win chance",
       "incoming": "lift",
       "evidence": "shuttle",
-      "recommended": "clear",
-      "seconds": 2.42
+      "recommended": "smash",
+      "seconds": 3.27
     },
     {
       "frame": "train_00005_f0255.jpg",
@@ -442,16 +442,16 @@
       },
       "shuttle_err_px": 1.4035668847617948,
       "shuttle_method": "shuttlenet",
-      "verdict": "Hit a lift / lob to the rear right - 53% win chance",
-      "incoming": "smash",
+      "verdict": "They're about to play. Get ready in the middle and let it come to you.",
+      "incoming": "drive",
       "evidence": "shuttle",
-      "recommended": "lift",
-      "seconds": 1.85
+      "recommended": "drive",
+      "seconds": 2.37
     },
     {
       "frame": "train_00008_f0071.jpg",
       "accepted": true,
-      "court_fit": 0.991,
+      "court_fit": 0.993,
       "players": {
         "near": 1,
         "far": 1,
@@ -459,11 +459,11 @@
       },
       "shuttle_err_px": 1.8973665961009736,
       "shuttle_method": "shuttlenet",
-      "verdict": "Hit a smash to the mid left - 67% win chance",
+      "verdict": "They're about to play. Get ready in the middle and let it come to you.",
       "incoming": "lift",
       "evidence": "shuttle",
       "recommended": "smash",
-      "seconds": 1.72
+      "seconds": 2.14
     },
     {
       "frame": "train_00009_f0137.jpg",
@@ -476,11 +476,11 @@
       },
       "shuttle_err_px": null,
       "shuttle_method": "shuttlenet",
-      "verdict": "Hit a clear to the rear left - 59% win chance",
+      "verdict": "We couldn't find the shuttle, so here's where to be ready.",
       "incoming": "lift",
       "evidence": "prior",
-      "recommended": "clear",
-      "seconds": 2.45
+      "recommended": "smash",
+      "seconds": 3.28
     },
     {
       "frame": "train_00010_f0111.jpg",
@@ -493,16 +493,16 @@
       },
       "shuttle_err_px": 2.983286778035316,
       "shuttle_method": "shuttlenet",
-      "verdict": "You can't reach this cleanly - dive / defend",
+      "verdict": "They're about to play. Get ready in the middle and let it come to you.",
       "incoming": "smash",
       "evidence": "at_b_racket",
       "recommended": "lift",
-      "seconds": 2.43
+      "seconds": 3.29
     },
     {
       "frame": "train_00011_f0090.jpg",
       "accepted": true,
-      "court_fit": 0.995,
+      "court_fit": 0.996,
       "players": {
         "near": 1,
         "far": 1,
@@ -510,16 +510,16 @@
       },
       "shuttle_err_px": 1.6124515496597311,
       "shuttle_method": "shuttlenet",
-      "verdict": "Hit a smash to the mid right - 61% win chance",
-      "incoming": "lift",
+      "verdict": "They're about to play. Get ready in the middle and let it come to you.",
+      "incoming": "push",
       "evidence": "at_b_racket",
-      "recommended": "smash",
-      "seconds": 2.1
+      "recommended": "push",
+      "seconds": 2.92
     },
     {
       "frame": "train_00014_f0101.jpg",
       "accepted": true,
-      "court_fit": 0.99,
+      "court_fit": 0.989,
       "players": {
         "near": 1,
         "far": 1,
@@ -527,11 +527,11 @@
       },
       "shuttle_err_px": null,
       "shuttle_method": "shuttlenet",
-      "verdict": "Hit a smash to the mid left - 66% win chance",
+      "verdict": "We couldn't find the shuttle, so here's where to be ready.",
       "incoming": "clear",
       "evidence": "prior",
       "recommended": "smash",
-      "seconds": 1.59
+      "seconds": 2.17
     },
     {
       "frame": "train_00017_f0094.jpg",
@@ -544,11 +544,11 @@
       },
       "shuttle_err_px": null,
       "shuttle_method": "shuttlenet",
-      "verdict": "You can't reach this cleanly - dive / defend",
+      "verdict": "We couldn't find the shuttle, so here's where to be ready.",
       "incoming": "drive",
       "evidence": "prior",
       "recommended": "lift",
-      "seconds": 2.15
+      "seconds": 2.82
     },
     {
       "frame": "train_00022_f0204.jpg",
@@ -561,11 +561,11 @@
       },
       "shuttle_err_px": 2.102379604162858,
       "shuttle_method": "shuttlenet",
-      "verdict": "You can't reach this cleanly - dive / defend",
+      "verdict": "They're about to play. Get ready in the middle and let it come to you.",
       "incoming": "drop",
       "evidence": "shuttle",
       "recommended": "lift",
-      "seconds": 2.6
+      "seconds": 3.54
     },
     {
       "frame": "train_00023_f0094.jpg",
@@ -576,13 +576,13 @@
         "far": 1,
         "pass": true
       },
-      "shuttle_err_px": 0.5656854249492863,
+      "shuttle_err_px": null,
       "shuttle_method": "shuttlenet",
-      "verdict": "Let it go - likely OUT",
-      "incoming": "lift",
-      "evidence": "shuttle",
+      "verdict": "We couldn't find the shuttle, so here's where to be ready.",
+      "incoming": "smash",
+      "evidence": "prior",
       "recommended": "lift",
-      "seconds": 1.84
+      "seconds": 2.38
     },
     {
       "frame": "train_00024_f0582.jpg",
@@ -595,11 +595,11 @@
       },
       "shuttle_err_px": 1.1045361017187507,
       "shuttle_method": "shuttlenet",
-      "verdict": "Hit a push to the rear left - 64% win chance",
-      "incoming": "drop",
+      "verdict": "They're about to play. Get ready in the middle and let it come to you.",
+      "incoming": "smash",
       "evidence": "shuttle",
-      "recommended": "push",
-      "seconds": 2.61
+      "recommended": "lift",
+      "seconds": 3.68
     },
     {
       "frame": "train_00025_f0217.jpg",
@@ -612,16 +612,16 @@
       },
       "shuttle_err_px": 1.8439088914585837,
       "shuttle_method": "shuttlenet",
-      "verdict": "Hit a lift / lob to the rear left - 66% win chance",
+      "verdict": "Hit a lift / lob to the rear right - 63% win chance",
       "incoming": "drop",
       "evidence": "shuttle",
       "recommended": "lift",
-      "seconds": 1.74
+      "seconds": 2.68
     },
     {
       "frame": "train_00026_f0121.jpg",
       "accepted": true,
-      "court_fit": 0.993,
+      "court_fit": 0.991,
       "players": {
         "near": 1,
         "far": 1,
@@ -629,11 +629,11 @@
       },
       "shuttle_err_px": 0.8485281374238691,
       "shuttle_method": "shuttlenet",
-      "verdict": "Hit a lift / lob to the rear left - 60% win chance",
+      "verdict": "They're about to play. Get ready in the middle and let it come to you.",
       "incoming": "drive",
       "evidence": "at_b_racket",
       "recommended": "lift",
-      "seconds": 1.58
+      "seconds": 2.53
     },
     {
       "frame": "train_00027_f0059.jpg",
@@ -646,11 +646,11 @@
       },
       "shuttle_err_px": null,
       "shuttle_method": "shuttlenet",
-      "verdict": "Hit a clear to the rear left - 61% win chance",
+      "verdict": "We couldn't find the shuttle, so here's where to be ready.",
       "incoming": "lift",
       "evidence": "prior",
-      "recommended": "clear",
-      "seconds": 1.73
+      "recommended": "smash",
+      "seconds": 2.87
     },
     {
       "frame": "train_00028_f0127.jpg",
@@ -663,16 +663,16 @@
       },
       "shuttle_err_px": 2.376972864800959,
       "shuttle_method": "shuttlenet",
-      "verdict": "Hit a lift / lob to the rear left - 60% win chance",
+      "verdict": "They're about to play. Get ready in the middle and let it come to you.",
       "incoming": "smash",
       "evidence": "at_b_racket",
       "recommended": "lift",
-      "seconds": 2.3
+      "seconds": 3.31
     },
     {
       "frame": "train_00029_f0112.jpg",
       "accepted": true,
-      "court_fit": 0.762,
+      "court_fit": 0.765,
       "players": {
         "near": 1,
         "far": 1,
@@ -680,11 +680,11 @@
       },
       "shuttle_err_px": null,
       "shuttle_method": "shuttlenet",
-      "verdict": "Hit a lift / lob to the rear right - 60% win chance",
+      "verdict": "We couldn't find the shuttle, so here's where to be ready.",
       "incoming": "smash",
       "evidence": "prior",
       "recommended": "lift",
-      "seconds": 1.68
+      "seconds": 2.72
     },
     {
       "frame": "train_00030_f0127.jpg",
@@ -697,11 +697,11 @@
       },
       "shuttle_err_px": 1.4035668847617988,
       "shuttle_method": "shuttlenet",
-      "verdict": "Let it go - likely OUT",
+      "verdict": "You can't reach this cleanly - dive / defend",
       "incoming": "smash",
       "evidence": "shuttle",
       "recommended": "lift",
-      "seconds": 2.5
+      "seconds": 3.76
     },
     {
       "frame": "train_00031_f0178.jpg",
@@ -714,11 +714,11 @@
       },
       "shuttle_err_px": 1.0816653826391747,
       "shuttle_method": "shuttlenet",
-      "verdict": "You can't reach this cleanly - dive / defend",
+      "verdict": "They're about to play. Get ready in the middle and let it come to you.",
       "incoming": "drop",
       "evidence": "shuttle",
       "recommended": "lift",
-      "seconds": 1.66
+      "seconds": 2.77
     },
     {
       "frame": "train_00032_f0090.jpg",
@@ -731,11 +731,11 @@
       },
       "shuttle_err_px": 0.9848857801796324,
       "shuttle_method": "shuttlenet",
-      "verdict": "You can't reach this cleanly - dive / defend",
+      "verdict": "They're about to play. Get ready in the middle and let it come to you.",
       "incoming": "smash",
       "evidence": "at_b_racket",
       "recommended": "lift",
-      "seconds": 1.51
+      "seconds": 2.68
     },
     {
       "frame": "train_00033_f0214.jpg",
@@ -748,11 +748,11 @@
       },
       "shuttle_err_px": 124.92401690627788,
       "shuttle_method": "shuttlenet",
-      "verdict": "Hit a lift / lob to the rear left - 69% win chance",
-      "incoming": "smash",
+      "verdict": "They're about to play. Get ready in the middle and let it come to you.",
+      "incoming": "drop",
       "evidence": "at_b_racket",
-      "recommended": "lift",
-      "seconds": 2.28
+      "recommended": "push",
+      "seconds": 3.3
     },
     {
       "frame": "train_00034_f0036.jpg",
@@ -765,11 +765,11 @@
       },
       "shuttle_err_px": 0.36055512754635477,
       "shuttle_method": "shuttlenet",
-      "verdict": "Hit a push to the rear left - 54% win chance",
-      "incoming": "drive",
+      "verdict": "They're about to play. Get ready in the middle and let it come to you.",
+      "incoming": "lift",
       "evidence": "at_b_racket",
-      "recommended": "push",
-      "seconds": 1.97
+      "recommended": "smash",
+      "seconds": 3.41
     },
     {
       "frame": "train_00035_f0246.jpg",
@@ -782,28 +782,28 @@
       },
       "shuttle_err_px": null,
       "shuttle_method": "shuttlenet",
-      "verdict": "You can't reach this cleanly - dive / defend",
-      "incoming": "smash",
+      "verdict": "We couldn't find the shuttle, so here's where to be ready.",
+      "incoming": "drive",
       "evidence": "prior",
       "recommended": "lift",
-      "seconds": 1.57
+      "seconds": 2.59
     },
     {
       "frame": "train_00038_f0107.jpg",
       "accepted": true,
       "court_fit": 0.999,
       "players": {
-        "near": 2,
-        "far": 1,
+        "near": 1,
+        "far": 2,
         "pass": true
       },
       "shuttle_err_px": null,
       "shuttle_method": "shuttlenet",
-      "verdict": "Hit a smash to the mid right - 58% win chance",
+      "verdict": "We couldn't find the shuttle, so here's where to be ready.",
       "incoming": "lift",
       "evidence": "prior",
       "recommended": "smash",
-      "seconds": 2.24
+      "seconds": 3.2
     },
     {
       "frame": "train_00039_f0068.jpg",
@@ -816,16 +816,16 @@
       },
       "shuttle_err_px": 3.50570962859162,
       "shuttle_method": "shuttlenet",
-      "verdict": "Hit a push to the rear left - 55% win chance",
-      "incoming": "drive",
+      "verdict": "They're about to play. Get ready in the middle and let it come to you.",
+      "incoming": "smash",
       "evidence": "shuttle",
-      "recommended": "push",
-      "seconds": 2.96
+      "recommended": "lift",
+      "seconds": 3.82
     },
     {
       "frame": "train_00040_f0049.jpg",
       "accepted": true,
-      "court_fit": 0.995,
+      "court_fit": 0.998,
       "players": {
         "near": 1,
         "far": 1,
@@ -833,11 +833,11 @@
       },
       "shuttle_err_px": 2.5806975801128065,
       "shuttle_method": "shuttlenet",
-      "verdict": "Hit a smash to the mid left - 68% win chance",
-      "incoming": "lift",
+      "verdict": "Hit a drive to the mid left - 51% win chance",
+      "incoming": "drop",
       "evidence": "shuttle",
-      "recommended": "smash",
-      "seconds": 2.16
+      "recommended": "drive",
+      "seconds": 2.64
     },
     {
       "frame": "train_00041_f0271.jpg",
@@ -850,11 +850,11 @@
       },
       "shuttle_err_px": null,
       "shuttle_method": "shuttlenet",
-      "verdict": "Hit a push to the rear left - 58% win chance",
-      "incoming": "drive",
+      "verdict": "We couldn't find the shuttle, so here's where to be ready.",
+      "incoming": "clear",
       "evidence": "prior",
-      "recommended": "push",
-      "seconds": 2.71
+      "recommended": "smash",
+      "seconds": 4.34
     },
     {
       "frame": "train_00042_f0086.jpg",
@@ -867,11 +867,11 @@
       },
       "shuttle_err_px": 3.2388269481403182,
       "shuttle_method": "shuttlenet",
-      "verdict": "Hit a lift / lob to the rear left - 56% win chance",
+      "verdict": "Hit a lift / lob to the rear right - 58% win chance",
       "incoming": "drop",
       "evidence": "shuttle",
       "recommended": "lift",
-      "seconds": 2.04
+      "seconds": 3.95
     },
     {
       "frame": "train_00045_f0029.jpg",
@@ -884,16 +884,16 @@
       },
       "shuttle_err_px": 1.3453624047073558,
       "shuttle_method": "shuttlenet",
-      "verdict": "Hit a smash to the mid right - 64% win chance",
+      "verdict": "They're about to play. Get ready in the middle and let it come to you.",
       "incoming": "lift",
       "evidence": "at_b_racket",
       "recommended": "smash",
-      "seconds": 1.86
+      "seconds": 3.93
     },
     {
       "frame": "train_00046_f0156.jpg",
       "accepted": true,
-      "court_fit": 0.99,
+      "court_fit": 0.991,
       "players": {
         "near": 1,
         "far": 1,
@@ -901,16 +901,16 @@
       },
       "shuttle_err_px": 3.0016662039607276,
       "shuttle_method": "shuttlenet",
-      "verdict": "Hit a lift / lob to the rear left - 60% win chance",
+      "verdict": "Hit a lift / lob to the rear right - 53% win chance",
       "incoming": "smash",
       "evidence": "shuttle",
       "recommended": "lift",
-      "seconds": 1.81
+      "seconds": 3.17
     },
     {
       "frame": "train_00047_f0094.jpg",
       "accepted": true,
-      "court_fit": 0.994,
+      "court_fit": 0.995,
       "players": {
         "near": 1,
         "far": 1,
@@ -918,11 +918,11 @@
       },
       "shuttle_err_px": null,
       "shuttle_method": "shuttlenet",
-      "verdict": "Hit a net shot to the front right - 45% win chance",
+      "verdict": "They're about to play. Get ready in the middle and let it come to you.",
       "incoming": "drive",
       "evidence": "prior",
       "recommended": "net_shot",
-      "seconds": 2.07
+      "seconds": 3.09
     },
     {
       "frame": "train_00048_f0086.jpg",
@@ -935,11 +935,11 @@
       },
       "shuttle_err_px": null,
       "shuttle_method": "shuttlenet",
-      "verdict": "You can't reach this cleanly - dive / defend",
-      "incoming": "smash",
+      "verdict": "We couldn't find the shuttle, so here's where to be ready.",
+      "incoming": "drop",
       "evidence": "prior",
       "recommended": "lift",
-      "seconds": 2.36
+      "seconds": 3.12
     },
     {
       "frame": "train_00049_f0157.jpg",
@@ -952,11 +952,11 @@
       },
       "shuttle_err_px": null,
       "shuttle_method": "shuttlenet",
-      "verdict": "You can't reach this cleanly - dive / defend",
+      "verdict": "We couldn't find the shuttle, so here's where to be ready.",
       "incoming": "smash",
       "evidence": "prior",
       "recommended": "lift",
-      "seconds": 2.44
+      "seconds": 2.68
     },
     {
       "frame": "train_00050_f0085.jpg",
@@ -969,11 +969,11 @@
       },
       "shuttle_err_px": 0.9219544457293319,
       "shuttle_method": "shuttlenet",
-      "verdict": "Hit a smash to the mid right - 66% win chance",
+      "verdict": "They're about to play. Get ready in the middle and let it come to you.",
       "incoming": "lift",
       "evidence": "at_b_racket",
       "recommended": "smash",
-      "seconds": 1.68
+      "seconds": 3.18
     }
   ],
   "negatives": [
@@ -981,32 +981,28 @@
       "image": "skimage:astronaut",
       "accepted": false,
       "reasons": [
-        "no court-coloured playing surface",
-        "need a player on each side of the net (found 0 near, 0 far)"
+        "no badminton court lines could be fitted"
       ]
     },
     {
       "image": "skimage:coffee",
       "accepted": false,
       "reasons": [
-        "no badminton court lines could be fitted",
-        "no court-coloured playing surface"
+        "no badminton court lines could be fitted"
       ]
     },
     {
       "image": "skimage:chelsea",
       "accepted": false,
       "reasons": [
-        "no badminton court lines could be fitted",
-        "no court-coloured playing surface"
+        "no badminton court lines could be fitted"
       ]
     },
     {
       "image": "skimage:rocket",
       "accepted": false,
       "reasons": [
-        "no badminton court lines could be fitted",
-        "no court-coloured playing surface"
+        "no badminton court lines could be fitted"
       ]
     },
     {
@@ -1029,24 +1025,21 @@
       "image": "skimage:immunohistochemistry",
       "accepted": false,
       "reasons": [
-        "no court-coloured playing surface",
-        "need a player on each side of the net (found 2 near, 0 far)"
+        "no badminton court lines could be fitted"
       ]
     },
     {
       "image": "skimage:retina",
       "accepted": false,
       "reasons": [
-        "no badminton court lines could be fitted",
-        "no court-coloured playing surface"
+        "no badminton court lines could be fitted"
       ]
     },
     {
       "image": "skimage:cat",
       "accepted": false,
       "reasons": [
-        "no badminton court lines could be fitted",
-        "no court-coloured playing surface"
+        "no badminton court lines could be fitted"
       ]
     },
     {
@@ -1065,97 +1058,31 @@
       ]
     },
     {
-      "image": "file:astronaut.jpg",
-      "accepted": false,
-      "reasons": [
-        "no court-coloured playing surface",
-        "need a player on each side of the net (found 0 near, 0 far)"
-      ]
-    },
-    {
-      "image": "file:camera.jpg",
-      "accepted": false,
-      "reasons": [
-        "no court-coloured playing surface",
-        "need a player on each side of the net (found 1 near, 0 far)"
-      ]
-    },
-    {
-      "image": "file:cat.jpg",
-      "accepted": false,
-      "reasons": [
-        "no court-coloured playing surface",
-        "need a player on each side of the net (found 0 near, 0 far)"
-      ]
-    },
-    {
-      "image": "file:chelsea.jpg",
-      "accepted": false,
-      "reasons": [
-        "no court-coloured playing surface",
-        "need a player on each side of the net (found 0 near, 0 far)"
-      ]
-    },
-    {
-      "image": "file:coffee.jpg",
-      "accepted": false,
-      "reasons": [
-        "no badminton court lines could be fitted",
-        "no court-coloured playing surface"
-      ]
-    },
-    {
-      "image": "file:empty_court.jpg",
-      "accepted": false,
-      "reasons": [
-        "need a player on each side of the net (found 0 near, 0 far)"
-      ]
-    },
-    {
-      "image": "file:hubble_deep_field.jpg",
-      "accepted": false,
-      "reasons": [
-        "no badminton court lines could be fitted",
-        "no court-coloured playing surface"
-      ]
-    },
-    {
-      "image": "file:immunohistochemistry.jpg",
-      "accepted": false,
-      "reasons": [
-        "no badminton court lines could be fitted",
-        "no court-coloured playing surface"
-      ]
-    },
-    {
-      "image": "file:plain_green.jpg",
+      "image": "generated:plain_red",
       "accepted": false,
       "reasons": [
         "no badminton court lines could be fitted"
       ]
     },
     {
-      "image": "file:retina.jpg",
+      "image": "generated:plain_blue",
       "accepted": false,
       "reasons": [
-        "no badminton court lines could be fitted",
-        "no court-coloured playing surface"
+        "no badminton court lines could be fitted"
       ]
     },
     {
-      "image": "file:rocket.jpg",
+      "image": "generated:empty_court",
       "accepted": false,
       "reasons": [
-        "no badminton court lines could be fitted",
-        "no court-coloured playing surface"
+        "need a player on each side of the net (found 0 near, 0 far)"
       ]
     },
     {
-      "image": "file:text_screenshot.jpg",
+      "image": "generated:empty_court_orange",
       "accepted": false,
       "reasons": [
-        "no badminton court lines could be fitted",
-        "no court-coloured playing surface"
+        "need a player on each side of the net (found 0 near, 0 far)"
       ]
     }
   ]

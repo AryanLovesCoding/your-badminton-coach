@@ -69,22 +69,6 @@ def analyze_image(img: np.ndarray, corners=None, swap: bool = False) -> dict:
         feet.append(tuple(apply_h(H, [p.feet_px()])[0]) if H is not None else None)
     gate = evaluate_gate(court, feet)
 
-    near = far = None
-    if H is not None:
-        cands = [(p, xy) for p, xy in zip(people, feet)
-                 if -1.2 <= xy[0] <= COURT_WIDTH + 1.2 and -1.5 <= xy[1] <= COURT_LENGTH + 1.5]
-        # inside-the-lines people first (umpires & line judges stand outside), then confidence
-        def rank(c):
-            x, y = c[1]
-            inside = 0 <= x <= COURT_WIDTH and 0 <= y <= COURT_LENGTH
-            return (inside, c[0].score)
-        nc = [c for c in cands if c[1][1] > NET_Y]
-        fc = [c for c in cands if c[1][1] <= NET_Y]
-        near = max(nc, key=rank)[0] if nc else None
-        far = max(fc, key=rank)[0] if fc else None
-    a_p, b_p = (far, near) if swap else (near, far)
-    players = {n: (None if p is None else _person_dict(p, H, swap)) for n, p in (("A", a_p), ("B", b_p))}
-
     shuttle = None
     cam = None
     if H is not None:
@@ -99,6 +83,35 @@ def analyze_image(img: np.ndarray, corners=None, swap: bool = False) -> dict:
         timings["shuttle_ms"] = round(1000 * (time.time() - t2))
         shuttle = {"px": None if sd.xy is None else [round(sd.xy[0], 1), round(sd.xy[1], 1)], "score": round(sd.score, 3),
                    "method": sd.method, "candidates": [[round(c[0], 1), round(c[1], 1), round(c[2], 3)] for c in sd.candidates[:5]]}
+
+    near = far = None
+    doubles = {"detected": False, "near": 0, "far": 0}
+    if H is not None:
+        cands = [(p, xy) for p, xy in zip(people, feet)
+                 if -1.2 <= xy[0] <= COURT_WIDTH + 1.2 and -1.5 <= xy[1] <= COURT_LENGTH + 1.5]
+        inside = [(p, xy) for p, xy in cands if -0.3 <= xy[0] <= COURT_WIDTH + 0.3 and -0.5 <= xy[1] <= COURT_LENGTH + 0.5]
+        n_near = sum(1 for _, xy in inside if xy[1] > NET_Y)
+        n_far = len(inside) - n_near
+        # doubles: two people inside the court on both sides of the net
+        doubles = {"detected": bool(n_near >= 2 and n_far >= 2), "near": n_near, "far": n_far}
+        spx = shuttle["px"] if shuttle and shuttle.get("px") else None
+
+        # inside-the-lines people first (umpires & line judges stand outside), then confidence; in
+        # doubles the player closest to the shuttle is the one playing it ("you" on the near side)
+        def rank(c):
+            x, y = c[1]
+            ins = 0 <= x <= COURT_WIDTH and 0 <= y <= COURT_LENGTH
+            if doubles["detected"] and spx is not None:
+                b = c[0].bbox
+                d = np.hypot((b[0] + b[2]) / 2 - spx[0], (b[1] + b[3]) / 2 - spx[1])
+                return (ins, -d)
+            return (ins, c[0].score)
+        nc = [c for c in cands if c[1][1] > NET_Y]
+        fc = [c for c in cands if c[1][1] <= NET_Y]
+        near = max(nc, key=rank)[0] if nc else None
+        far = max(fc, key=rank)[0] if fc else None
+    a_p, b_p = (far, near) if swap else (near, far)
+    players = {n: (None if p is None else _person_dict(p, H, swap)) for n, p in (("A", a_p), ("B", b_p))}
 
     H_hitter = None
     if H is not None:
@@ -120,6 +133,7 @@ def analyze_image(img: np.ndarray, corners=None, swap: bool = False) -> dict:
         "people": [{"bbox": [round(float(v), 1) for v in p.bbox], "score": round(p.score, 3),
                     "court_xy": None if xy is None else [round(float(xy[0]), 2), round(float(xy[1]), 2)]} for p, xy in zip(people, feet)],
         "players": players,
+        "doubles": doubles,
         "shuttle": shuttle,
         "timings": timings,
         "_cam": cam,
