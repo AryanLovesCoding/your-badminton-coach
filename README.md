@@ -4,9 +4,11 @@ Tactical badminton coaching from a single photo or a whole match video. It finds
 the shuttle, then tells you which shot gives you the best chance of winning the rally, what is likely to come
 back, and where to recover.
 
-[![Watch the 3-minute demo](demo/thumbnail.jpg)](demo/your-badminton-coach-demo.mp4)
 
-<sub>Click to watch the narrated demo (3:41).</sub>
+
+https://github.com/user-attachments/assets/b13af03b-9687-40fd-a3e6-200d5886df97
+
+
 
 ## Three ways to use it
 
